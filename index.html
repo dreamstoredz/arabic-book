@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مغامرة الحروف — كتاب التحديات الشامل (168 تحدياً)</title>
+
+  <!-- Google Fonts: Readex Pro & Noto Sans Arabic (Crisp harakat alignment, playful rounded Arabic & clean Western numerals 0-9) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;600;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & PASTEL COLOR SYSTEM
+       ============================================================ */
+    :root {
+      /* 7 Tactile Pastel 3D Tile Variants */
+      --pink-bg: #FFAFCC;
+      --pink-top: #FFC4DA;
+      --pink-edge: #E087A8;
+
+      --blue-bg: #A2D2FF;
+      --blue-top: #BCE0FF;
+      --blue-edge: #72B0ED;
+
+      --mint-bg: #B7E4C7;
+      --mint-top: #CDF0D9;
+      --mint-edge: #84C79E;
+
+      --purple-bg: #CDB4DB;
+      --purple-top: #DEC9EA;
+      --purple-edge: #A686BA;
+
+      --coral-bg: #FF8FA3;
+      --coral-top: #FFA8B8;
+      --coral-edge: #DF667D;
+
+      --yellow-bg: #FFE599;
+      --yellow-top: #FFEEB8;
+      --yellow-edge: #E5C158;
+
+      --peach-bg: #FFD6A5;
+      --peach-top: #FFE3C2;
+      --peach-edge: #E2AD6F;
+
+      /* Surfaces & Ink */
+      --page-cream: #FFFDF7;
+      --ink-navy: #2B2D42;
+      --ink-muted: #5C617E;
+      --slot-dash: #B8C0DC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
+      color: var(--ink-navy);
+      background: linear-gradient(155deg, #F4EFFB 0%, #EEF6FE 50%, #FDF2F6 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-arabic {
+      font-family: 'Noto Sans Arabic', 'Readex Pro', sans-serif;
+    }
+
+    .font-display {
+      font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
+    }
+
+    /* ============================================================
+       BOOK STAGE & A4 PAGE CONTAINER (210mm x 297mm)
+       ============================================================ */
+    .pages-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 24px 14px 64px;
+    }
+
+    .book-page {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
+      background-color: var(--page-cream);
+      border-radius: 14px;
+      box-shadow:
+        0 18px 42px rgba(43, 45, 66, 0.12),
+        0 3px 10px rgba(43, 45, 66, 0.06);
+      padding: 9mm 11mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      /* Subtle decorative pastel polka-dots in page margins */
+      background-image:
+        radial-gradient(rgba(255, 175, 204, 0.32) 2px, transparent 2px),
+        radial-gradient(rgba(162, 210, 255, 0.30) 2px, transparent 2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Inner soft paper veil keeping center ultra-clean */
+    .book-page::before {
+      content: "";
+      position: absolute;
+      inset: 6.5mm;
+      background: rgba(255, 253, 247, 0.94);
+      border-radius: 18px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .book-page.cover-page::before {
+      inset: 5.5mm;
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.97) 0%, rgba(255, 248, 252, 0.95) 100%);
+      border: 4px dashed #FFAFCC;
+      border-radius: 26px;
+    }
+
+    .book-page.poster-page::before {
+      inset: 5.5mm;
+      border-radius: 24px;
+      border: 4px solid var(--level-color, #FFAFCC);
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.96) 0%, rgba(255, 253, 247, 0.92) 100%);
+    }
+
+    .book-page.certificate-page::before {
+      inset: 6mm;
+      border-radius: 24px;
+      border: 5px double #E5C158;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFF9EB 100%);
+    }
+
+    .page-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .book-page.hidden-page {
+      display: none;
+    }
+
+    /* 2x2 Challenge Grid occupying exact middle area of A4 page */
+    .challenges-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      min-height: 0;
+    }
+
+    /* Responsive mobile/tablet layout (fluid width, zero horizontal scroll) */
+    @media (max-width: 850px) {
+      .book-page {
+        width: 100%;
+        max-width: 720px;
+        height: auto;
+        min-height: auto;
+        padding: 16px;
+      }
+      .book-page::before {
+        inset: 7px;
+      }
+      .challenges-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+    }
+
+    /* ============================================================
+       TACTILE 3D PASTEL LETTER TILES
+       ============================================================ */
+    .letter-tile {
+      font-family: 'Noto Sans Arabic', 'Readex Pro', sans-serif;
+      font-weight: 800;
+      color: var(--ink-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 46px;
+      padding: 0 7px;
+      font-size: 1.48rem;
+      line-height: 1.1;
+      border-radius: 12px;
+      border-top: 2px solid rgba(255, 255, 255, 0.78);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-right: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 0.55),
+        0 4px 8px rgba(43, 45, 66, 0.11);
+      user-select: none;
+      position: relative;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .letter-tile.tile-xs {
+      min-width: 34px;
+      height: 36px;
+      padding: 0 5px;
+      font-size: 1.15rem;
+      border-radius: 10px;
+      border-bottom-width: 3.5px !important;
+    }
+
+    /* Extra-compact tile for 10-sounds 3-row board (A4 zero-overflow) */
+    .letter-tile.tile-xxs {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 4px;
+      font-size: 0.98rem;
+      border-radius: 8px;
+      border-bottom-width: 3px !important;
+    }
+
+    .letter-tile.tile-sm {
+      min-width: 39px;
+      height: 41px;
+      padding: 0 6px;
+      font-size: 1.32rem;
+      border-radius: 11px;
+      border-bottom-width: 4px !important;
+    }
+
+    .letter-tile.tile-lg {
+      min-width: 56px;
+      height: 58px;
+      padding: 0 10px;
+      font-size: 1.95rem;
+      border-radius: 14px;
+      border-bottom-width: 5px !important;
+    }
+
+    /* 7 Pastel Color Variants */
+    .tile-pink {
+      background: linear-gradient(180deg, var(--pink-top) 0%, var(--pink-bg) 100%);
+      border-bottom: 4.5px solid var(--pink-edge);
+    }
+    .tile-blue {
+      background: linear-gradient(180deg, var(--blue-top) 0%, var(--blue-bg) 100%);
+      border-bottom: 4.5px solid var(--blue-edge);
+    }
+    .tile-mint {
+      background: linear-gradient(180deg, var(--mint-top) 0%, var(--mint-bg) 100%);
+      border-bottom: 4.5px solid var(--mint-edge);
+    }
+    .tile-purple {
+      background: linear-gradient(180deg, var(--purple-top) 0%, var(--purple-bg) 100%);
+      border-bottom: 4.5px solid var(--purple-edge);
+    }
+    .tile-coral {
+      background: linear-gradient(180deg, var(--coral-top) 0%, var(--coral-bg) 100%);
+      border-bottom: 4.5px solid var(--coral-edge);
+    }
+    .tile-yellow {
+      background: linear-gradient(180deg, var(--yellow-top) 0%, var(--yellow-bg) 100%);
+      border-bottom: 4.5px solid var(--yellow-edge);
+    }
+    .tile-peach {
+      background: linear-gradient(180deg, var(--peach-top) 0%, var(--peach-bg) 100%);
+      border-bottom: 4.5px solid var(--peach-edge);
+    }
+
+    /* Special highlighted wrong tile (Robot Fix) */
+    .tile-wrong-robot {
+      background: linear-gradient(180deg, #FFE0E6 0%, #FFB8C6 100%) !important;
+      border: 2px dashed #DF667D !important;
+      border-bottom: 4px solid #DF667D !important;
+      color: #9E2A42 !important;
+    }
+
+    .tile-pop {
+      animation: tilePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes tilePop {
+      0% { transform: scale(0.84); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    @keyframes starPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.26) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* ============================================================
+       CHALLENGE CARDS & INTERACTIVE SLOTS
+       ============================================================ */
+    .challenge-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 9px 11px;
+      border: 2.2px solid #EAE6F3;
+      box-shadow: 0 4px 12px rgba(43, 45, 66, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .challenge-card.card-solved {
+      border-color: #6CC492 !important;
+      box-shadow: 0 0 0 3px rgba(183, 228, 199, 0.55), 0 6px 16px rgba(43, 45, 66, 0.06);
+    }
+
+    .challenge-card.card-wrong-shake {
+      animation: gentleShake 0.32s ease;
+    }
+
+    /* Physical Tile Drop Slot */
+    .tile-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 46px;
+      border-radius: 12px;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .tile-slot.slot-sm {
+      min-width: 39px;
+      height: 41px;
+      border-radius: 11px;
+    }
+
+    .tile-slot.slot-xs {
+      min-width: 34px;
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    .tile-slot.slot-xxs {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+
+    .tile-slot .slot-dash-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      border: 2.2px dashed var(--slot-dash);
+      background: #FAFBFD;
+      color: #B4BCD7;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: inset 0 2px 5px rgba(43, 45, 66, 0.03);
+    }
+
+    .tile-slot .slot-solution-tile {
+      display: none;
+    }
+
+    .tile-slot .slot-user-tile {
+      display: none;
+      cursor: pointer;
+    }
+
+    /* Solution mode reveals solution tiles everywhere */
+    body.solution-mode .tile-slot .slot-dash-box {
+      display: none;
+    }
+
+    body.solution-mode .tile-slot .slot-solution-tile {
+      display: inline-flex;
+    }
+
+    body.solution-mode .tile-slot .slot-user-tile {
+      display: none !important;
+    }
+
+    /* Exercise mode when user interactively filled a slot */
+    body.exercise-mode .tile-slot.has-user-fill .slot-dash-box {
+      display: none;
+    }
+
+    body.exercise-mode .tile-slot.has-user-fill .slot-user-tile {
+      display: inline-flex;
+    }
+
+    /* Interactive Option Buttons */
+    .option-btn {
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, outline 0.16s ease;
+    }
+
+    .option-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .option-btn:active {
+      transform: scale(0.96);
+    }
+
+    .option-btn.opt-used {
+      opacity: 0.32;
+      pointer-events: none;
+      transform: scale(0.92);
+    }
+
+    .option-btn.opt-correct {
+      outline: 3px solid #3AA870;
+      outline-offset: 2px;
+    }
+
+    .option-btn.opt-wrong {
+      outline: 3px solid #DF667D;
+      outline-offset: 2px;
+      animation: gentleShake 0.3s ease;
+    }
+
+    /* In Solution Mode, visually badge the right option */
+    body.solution-mode .option-btn[data-correct="true"] {
+      outline: 3px solid #3AA870;
+      outline-offset: 2px;
+    }
+
+    body.solution-mode .option-btn[data-correct="true"]::after,
+    .option-btn.opt-correct::after {
+      content: "✓";
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #3AA870;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(58, 168, 112, 0.35);
+    }
+
+    /* Card Reward Star */
+    .card-star-btn {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .card-star-btn.star-lit path {
+      fill: #FFD166;
+      stroke: #E0A42B;
+    }
+
+    .card-star-btn.star-animate {
+      animation: starPulse 0.45s ease;
+    }
+
+    /* Word Pill for Sentence Race, Pronouns & Verbs */
+    .word-pill {
+      font-family: 'Noto Sans Arabic', 'Readex Pro', sans-serif;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 12px;
+      border-bottom: 3.5px solid rgba(43, 45, 66, 0.16);
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Positional Guide Dots Under Slots (RTL accurate) */
+    .pos-guide {
+      height: 7px;
+      width: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-top: 2px;
+    }
+
+    .pos-guide .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: #9FA7C4;
+      z-index: 2;
+    }
+
+    .pos-guide .arm-l,
+    .pos-guide .arm-r {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 2.2px;
+      width: 13px;
+      border-radius: 999px;
+      background: #9FA7C4;
+    }
+
+    .pos-guide .arm-l { left: 1px; }
+    .pos-guide .arm-r { right: 1px; }
+
+    /* Cover Title */
+    .cover-title {
+      font-family: 'Readex Pro', 'Noto Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 3.4rem;
+      line-height: 1.18;
+      color: var(--ink-navy);
+      text-shadow:
+        0 4px 0 #FFAFCC,
+        0 8px 0 #FFE599,
+        0 12px 22px rgba(43, 45, 66, 0.11);
+    }
+
+    @media (max-width: 640px) {
+      .cover-title {
+        font-size: 2.3rem;
+      }
+    }
+
+    /* ============================================================
+       PRINT / PDF EXPORT RULES (EXACT A4 PORTRAIT, ZERO OVERFLOW)
+       ============================================================ */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .pages-stage {
+        padding: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+
+      .book-page {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 9mm 11mm !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+
+      .book-page.hidden-page {
+        display: none !important;
+      }
+
+      .book-page:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .challenges-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+  </style>
+</head>
+<body class="exercise-mode">
+
+  <!-- ============================================================
+       STICKY INTERACTIVE CONTROL BAR (HIDDEN WHEN PRINTING)
+       ============================================================ -->
+  <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-purple-100 shadow-sm">
+    <div class="max-w-[1380px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col gap-2">
+
+      <!-- Row 1: Brand + Mode / Shuffle / Print Actions + Score Progress -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-xl bg-[#FFAFCC] border-b-4 border-[#E087A8] flex items-center justify-center font-arabic font-extrabold text-xl text-[#2B2D42] shadow-sm">
+            أ
+          </span>
+          <div class="leading-tight">
+            <div class="font-display font-bold text-base text-[#2B2D42]">مغامرة الحروف — كتاب التحديات الشامل</div>
+            <div class="text-[11px] font-semibold text-[#5C617E]">168 تحدياً • 7 مستويات • 52 صفحة A4 للطباعة</div>
+          </div>
+        </div>
+
+        <!-- Score Progress Pill -->
+        <div class="flex items-center gap-2.5 bg-[#FFF9EB] border-2 border-[#FFE599] px-3.5 py-1.5 rounded-2xl">
+          <span class="text-base">⭐</span>
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between gap-3 text-xs font-bold text-[#2B2D42]">
+              <span>تقدم البطل:</span>
+              <span id="progressCountText" class="text-[#C88418]">0 / 168</span>
+            </div>
+            <div class="w-32 sm:w-40 h-2 bg-[#EFE7D1] rounded-full overflow-hidden mt-1">
+              <div id="progressBarFill" class="h-full bg-gradient-to-l from-[#FFAFCC] via-[#FFE599] to-[#6CC492] rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="modeToggleBtn" type="button"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#B7E4C7] hover:bg-[#A3DCBA] text-[#2B2D42] border-b-[3px] border-[#84C79E] transition-all flex items-center gap-1.5">
+            <span id="modeIcon">👁️</span>
+            <span id="modeLabel">وضع الحل (دليل الإجابات)</span>
+          </button>
+
+          <button id="shuffleColorsBtn" type="button"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FFE599] hover:bg-[#FFDD7A] text-[#2B2D42] border-b-[3px] border-[#E5C158] transition-all flex items-center gap-1.5">
+            <span>🎨</span>
+            <span>توزيع ألوان الباستيل عشوائياً</span>
+          </button>
+
+          <button id="printBtn" type="button"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-[#A2D2FF] hover:bg-[#8AC6FF] text-[#2B2D42] border-b-[3px] border-[#72B0ED] transition-all flex items-center gap-1.5">
+            <span>🖨️</span>
+            <span>طباعة / حفظ PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Row 2: Section Filter Tabs (All 7 Levels + Intro + Certificate) -->
+      <nav id="sectionNav" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100" aria-label="أقسام الكتاب">
+        <button data-section="all" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#2B2D42] text-white shadow-sm transition-all">
+          كل الكتاب (52 صفحة)
+        </button>
+        <button data-section="intro" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#F6F3FA] text-[#2B2D42] hover:bg-[#ECE5F6] transition-all">
+          الغلاف والخريطة
+        </button>
+        <button data-section="level-1" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FFF0F6] text-[#2B2D42] border border-[#FFAFCC] hover:bg-[#FFE0EC] transition-all">
+          المستوى 1 (1-24)
+        </button>
+        <button data-section="level-2" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FFFDF0] text-[#2B2D42] border border-[#FFE599] hover:bg-[#FFF5CC] transition-all">
+          المستوى 2 (25-48)
+        </button>
+        <button data-section="level-3" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#EEF7FF] text-[#2B2D42] border border-[#A2D2FF] hover:bg-[#DCEEFF] transition-all">
+          المستوى 3 (49-72)
+        </button>
+        <button data-section="level-4" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#EFFBF3] text-[#2B2D42] border border-[#B7E4C7] hover:bg-[#DCF5E5] transition-all">
+          المستوى 4 (73-96)
+        </button>
+        <button data-section="level-5" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#F7F1FC] text-[#2B2D42] border border-[#CDB4DB] hover:bg-[#EDE0F8] transition-all">
+          المستوى 5 (97-120)
+        </button>
+        <button data-section="level-6" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FFF1F4] text-[#2B2D42] border border-[#FF8FA3] hover:bg-[#FFE0E6] transition-all">
+          المستوى 6 (121-144)
+        </button>
+        <button data-section="level-7" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FFF8F0] text-[#2B2D42] border border-[#FFD6A5] hover:bg-[#FFEBD4] transition-all">
+          المستوى 7 (145-168)
+        </button>
+        <button data-section="certificate" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FFF9E6] text-[#2B2D42] border border-[#FFE599] hover:bg-[#FFF0C2] transition-all">
+          الشهادة (صفحة 52)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Subtle Floating Toast Box (Replaces alert/confirm) -->
+  <div id="toastBox" class="no-print fixed bottom-5 left-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-[#2B2D42] text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+    <span id="toastIcon">✨</span>
+    <span id="toastMsg">تم التحديث!</span>
+  </div>
+
+  <!-- ============================================================
+       MAIN BOOK STAGE (52 A4 PAGES RENDERED HERE)
+       ============================================================ -->
+  <main id="bookStage" class="pages-stage"></main>
+
+  <!-- ============================================================
+       COMPLETE BOOK ENGINE & 168 HANDCRAFTED CHALLENGES
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==========================================================
+         1. ARABIC POSITIONAL LETTER TILE ENGINE (WITH LAM-ALIF MERGE)
+         ========================================================== */
+      const DIACRITIC_RE = /[\u064B-\u065F\u0670]/;
+      const ARABIC_LETTER_RE = /[\u0621-\u063A\u0641-\u064A\u0671]/;
+
+      // Non-joining letter (never joins right or left)
+      const NON_JOINING = new Set(['ء']);
+
+      // Right-only joining letters ("الحروف الرافسة" + ة, ى, ؤ)
+      const RIGHT_ONLY_JOINING = new Set([
+        'ا', 'أ', 'إ', 'آ', 'د', 'ذ', 'ر', 'ز', 'و', 'ؤ', 'ة', 'ى'
+      ]);
+
+      function canJoinRight(ch) {
+        return !NON_JOINING.has(ch);
+      }
+
+      function canJoinLeft(ch) {
+        return !NON_JOINING.has(ch) && !RIGHT_ONLY_JOINING.has(ch);
+      }
+
+      /**
+       * Split a single Arabic word into accurate positional letter tiles.
+       * Keeps harakat attached to their base letter and merges Lam + Alif into one ligature tile (ـلَا / لَا).
+       */
+      function splitWordToTiles(word) {
+        const clean = word.trim();
+        const rawUnits = [];
+
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          if (ch === 'ـ') continue; // ignore stray tatweel
+          if (DIACRITIC_RE.test(ch)) {
+            if (rawUnits.length > 0) {
+              rawUnits[rawUnits.length - 1].marks += ch;
+            }
+          } else if (ARABIC_LETTER_RE.test(ch)) {
+            rawUnits.push({ base: ch, marks: '' });
+          }
+        }
+
+        // Merge Lam + Alif (ل + ا) into a single Lam-Alif tile
+        const units = [];
+        for (let i = 0; i < rawUnits.length; i++) {
+          const curr = rawUnits[i];
+          const next = rawUnits[i + 1];
+          if (curr.base === 'ل' && next && next.base === 'ا') {
+            units.push({
+              base: 'لا',
+              display: curr.base + curr.marks + next.base + next.marks,
+              rightBase: 'ل',
+              leftBase: 'ا'
+            });
+            i++; // skip merged Alif
+          } else {
+            units.push({
+              base: curr.base,
+              display: curr.base + curr.marks,
+              rightBase: curr.base,
+              leftBase: curr.base
+            });
+          }
+        }
+
+        return units.map((u, idx) => {
+          const joinR = canJoinRight(u.rightBase) && idx > 0 && canJoinLeft(units[idx - 1].leftBase);
+          const joinL = canJoinLeft(u.leftBase) && idx < units.length - 1 && canJoinRight(units[idx + 1].rightBase);
+
+          let position = 'isolated';
+          if (joinR && joinL) position = 'medial';
+          else if (!joinR && joinL) position = 'initial';
+          else if (joinR && !joinL) position = 'final';
+
+          const text = (joinR ? 'ـ' : '') + u.display + (joinL ? 'ـ' : '');
+          return {
+            text,
+            base: u.base,
+            joinR,
+            joinL,
+            position
+          };
+        });
+      }
+
+      /**
+       * Split a multi-word sentence into an array of word tile arrays.
+       */
+      function splitSentenceToWordTiles(sentence) {
+        return sentence
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .map((w) => splitWordToTiles(w));
+      }
+
+      /**
+       * Count pure Arabic base letters (excluding spaces & harakat).
+       */
+      function countArabicLetters(text) {
+        let count = 0;
+        for (let i = 0; i < text.length; i++) {
+          if (ARABIC_LETTER_RE.test(text[i])) count++;
+        }
+        return count;
+      }
+
+      /**
+       * Build the 4 positional forms of a dual-joining letter.
+       */
+      function getLetterFourForms(letter) {
+        return [
+          { key: 'isolated', label: 'منفصل', text: letter, joinR: false, joinL: false },
+          { key: 'initial', label: 'أول', text: letter + 'ـ', joinR: false, joinL: true },
+          { key: 'medial', label: 'وسط', text: 'ـ' + letter + 'ـ', joinR: true, joinL: true },
+          { key: 'final', label: 'آخر', text: 'ـ' + letter, joinR: true, joinL: false }
+        ];
+      }
+
+      /* ==========================================================
+         2. PASTEL COLOR ENGINE (NO ADJACENT DUPLICATES)
+         ========================================================== */
+      const PASTEL_CLASSES = [
+        'tile-pink',
+        'tile-blue',
+        'tile-mint',
+        'tile-purple',
+        'tile-coral',
+        'tile-yellow',
+        'tile-peach'
+      ];
+
+      function assignPastelColors(root = document, animate = false) {
+        try {
+          const groups = root.querySelectorAll('.tile-group');
+          groups.forEach((group) => {
+            const tiles = group.querySelectorAll('.letter-tile:not(.tile-wrong-robot)');
+            let prev = null;
+            let recent = [];
+
+            tiles.forEach((tile) => {
+              PASTEL_CLASSES.forEach((c) => tile.classList.remove(c));
+              let pool = PASTEL_CLASSES.filter((c) => c !== prev && !recent.includes(c));
+              if (pool.length === 0) {
+                pool = PASTEL_CLASSES.filter((c) => c !== prev);
+              }
+              const pick = pool[Math.floor(Math.random() * pool.length)];
+              tile.classList.add(pick);
+
+              prev = pick;
+              recent.push(pick);
+              if (recent.length > 3) recent.shift();
+
+              if (animate) {
+                tile.classList.remove('tile-pop');
+                void tile.offsetWidth;
+                tile.classList.add('tile-pop');
+              }
+            });
+          });
+        } catch (err) {
+          console.error('Error assigning pastel colors:', err);
+        }
+      }
+
+      /**
+       * Deterministic shuffle for scrambled tiles so it never equals the exact solved order.
+       */
+      function scrambleItems(items, seed) {
+        if (items.length <= 1) return items.slice();
+        const arr = items.map((item, idx) => ({ item, origIdx: idx }));
+        let s = seed * 9301 + 49297;
+        for (let i = arr.length - 1; i > 0; i--) {
+          s = (s * 9301 + 49297) % 233280;
+          const j = s % (i + 1);
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        const isSameOrder = arr.every((x, idx) => x.origIdx === idx);
+        if (isSameOrder && arr.length > 1) {
+          const tmp = arr[0];
+          arr[0] = arr[arr.length - 1];
+          arr[arr.length - 1] = tmp;
+        }
+        return arr.map((x) => x.item);
+      }
+
+      /* ==========================================================
+         3. LEVEL METADATA (7 PROGRESSIVE LEVELS)
+         ========================================================== */
+      const LEVELS = [
+        {
+          id: 1,
+          title: 'الحروف ومواضعها',
+          subtitle: 'أول ووسط وآخر الكلمة والمنفصل + الحروف الرافسة',
+          range: '1 - 24',
+          icon: '🏠',
+          color: '#FFAFCC',
+          edge: '#E087A8',
+          softBg: '#FFF3F8',
+          border: '#FFD1E2',
+          goals: [
+            'التعرف على أشكال الحرف الأربعة (منفصل، أول، وسط، آخر)',
+            'اكتشاف وتصحيح أخطاء مواضع الحروف بذكاء',
+            'إتقان قاعدة الحروف الرافسة الستة (أ، د، ذ، ر، ز، و)',
+            'اختيار قطعة الموضع الصحيحة لإكمال الكلمة'
+          ]
+        },
+        {
+          id: 2,
+          title: 'أصوات وحركات الحروف',
+          subtitle: 'الحركات القصيرة والسكون، المدود الطويلة، والتنوين على حروف مختارة',
+          range: '25 - 48',
+          icon: '🎵',
+          color: '#FFE599',
+          edge: '#E5C158',
+          softBg: '#FFFDF0',
+          border: '#F3D97E',
+          goals: [
+            'إتقان نطق وترتيب الحركات القصيرة والسكون (بَ بُ بِ بْ)',
+            'التمييز بين الصوت القصير والمد الطويل (بَا بُو بِي) مع مراعاة الرافسة واللام ألف (لَا) والهمزة (آ)',
+            'التعرف على أنواع التنوين الثلاثة (بً بٌ بٍ) والفرق بين التاء المفتوحة والمربوطة',
+            'إتقان الأصوات العشرة الكاملة للحرف الواحد عبر لوحة الأصوات الذهبية'
+          ]
+        },
+        {
+          id: 3,
+          title: 'الحركات والمدود في الكلمات',
+          subtitle: 'الفتحة والضمة والكسرة والسكون + المد بالألف والواو والياء',
+          range: '49 - 72',
+          icon: '🚂',
+          color: '#A2D2FF',
+          edge: '#72B0ED',
+          softBg: '#F0F8FF',
+          border: '#C4E2FF',
+          goals: [
+            'تمييز أصوات الحركات القصيرة (الفتحة، الضمة، الكسرة)',
+            'إتقان حروف المد الطويلة (ا، و، ي) داخل الكلمات',
+            'اكتشاف كيف تغير حركة واحدة معنى الكلمة بالكامل',
+            'التعرف على الحرف الساكن وتثبيته في موضعه الصحيح'
+          ]
+        },
+        {
+          id: 4,
+          title: 'تركيب الكلمات وتشكيلها',
+          subtitle: 'بناء كلمات من 3 و 4 حروف + تحدي الشدّة والتنوين',
+          range: '73 - 96',
+          icon: '🧩',
+          color: '#B7E4C7',
+          edge: '#84C79E',
+          softBg: '#F1FBF5',
+          border: '#C6ECD4',
+          goals: [
+            'تركيب كلمات ثلاثية كاملة باحترام اتصال الحروف',
+            'بناء كلمات رباعية ممتعة من القطع المبعثرة',
+            'فهم الشدّة والتنوين ودمجهما في نهاية ووسط الكلمات',
+            'تعزيز التهجئة البصرية السريعة بالربط مع الصور'
+          ]
+        },
+        {
+          id: 5,
+          title: 'الضمائر وأسماء الإشارة',
+          subtitle: 'أنا، نحن، أنتَ، أنتِ، هو، هي، هذا، هذه (جمل حتى 8 حروف)',
+          range: '97 - 120',
+          icon: '🌟',
+          color: '#CDB4DB',
+          edge: '#A686BA',
+          softBg: '#F8F2FC',
+          border: '#DFCBEB',
+          goals: [
+            'استخدام ضمائر المتكلم والمخاطب (أنا، نحن، أنتَ، أنتِ)',
+            'التمييز الدقيق بين ضمائر الغائب (هُوَ للمذكر، هِيَ للمؤنث)',
+            'استعمال أسماء الإشارة (هَذَا، هَذِهِ) في جمل قصيرة',
+            'تركيب جمل واضحة ومفيدة لا تتجاوز 8 حروف'
+          ]
+        },
+        {
+          id: 6,
+          title: 'القواعد وبناء الجمل',
+          subtitle: 'اللام الشمسية والقمرية، المؤنث، الجمع، وسباق الجملة الذهبية',
+          range: '121 - 144',
+          icon: '🏆',
+          color: '#FF8FA3',
+          edge: '#DF667D',
+          softBg: '#FFF2F5',
+          border: '#FFC2CE',
+          goals: [
+            'التمييز بين اللام الشمسية واللام القمرية مع (الـ)',
+            'تحويل المذكر إلى مؤنث بسحر التاء المربوطة (ـة / ة)',
+            'بناء صيغ الجمع الشائعة انطلاقاً من المفرد',
+            'ترتيب وتركيب جمل عربية جميلة بحد أقصى 8 حروف'
+          ]
+        },
+        {
+          id: 7,
+          title: 'الأفعال (الماضي والمضارع والأمر)',
+          subtitle: 'تمييز زمن الفعل، التحويل للمضارع، بناء فعل الأمر، وإكمال الجمل',
+          range: '145 - 168',
+          icon: '⚡',
+          color: '#FFD6A5',
+          edge: '#E2AD6F',
+          softBg: '#FFF8F0',
+          border: '#F6C892',
+          goals: [
+            'التمييز الدقيق بين الفعل الماضي (حدث وانتهى)، المضارع (يحدث الآن)، والأمر (طلب)',
+            'تحويل الفعل الماضي إلى مضارع بإضافة حروف المضارعة (أ، ن، ي، ت)',
+            'تركيب أفعال الأمر الشائعة بالقطع الملونة وباحترام السكون في آخرها',
+            'اختيار الفعل المناسب لزمن الجملة وبناء جمل فعلية صحيحة حتى 8 حروف'
+          ]
+        }
+      ];
+
+      /* ==========================================================
+         4. ALL 168 HANDCRAFTED CHALLENGES (24 PER LEVEL)
+         ========================================================== */
+      const CHALLENGES = [
+        // ==================== LEVEL 1 (1 - 24): الحروف ومواضعها ====================
+        // 1-8: عائلة الحرف (4 positional forms)
+        { id: 1, level: 1, type: 'family', tag: 'عائلة الحرف', emoji: '🦆', letter: 'ب', example: 'بَطَّة', prompt: 'رتّب إخوة حرف الباء (ب) الأربعة في بيوتهم:' },
+        { id: 2, level: 1, type: 'family', tag: 'عائلة الحرف', emoji: '🍎', letter: 'ت', example: 'تُفَّاح', prompt: 'رتّب إخوة حرف التاء (ت) الأربعة في بيوتهم:' },
+        { id: 3, level: 1, type: 'family', tag: 'عائلة الحرف', emoji: '🐪', letter: 'ج', example: 'جَمَل', prompt: 'رتّب إخوة حرف الجيم (ج) الأربعة في بيوتهم:' },
+        { id: 4, level: 1, type: 'family', tag: 'عائلة الحرف', emoji: '🐟', letter: 'س', example: 'سَمَك', prompt: 'رتّب إخوة حرف السين (س) الأربعة في بيوتهم:' },
+        { id: 5, level: 1, type: 'family', tag: 'عائلة الحرف', emoji: '🦅', letter: 'ص', example: 'صَقْر', prompt: 'رتّب إخوة حرف الصاد (ص) الأربعة في بيوتهم:' },
+        { id: 6, level: 1, type: 'family', tag: 'عائلة الحرف', emoji: '🍇', letter: 'ع', example: 'عِنَب', prompt: 'رتّب إخوة حرف العين (ع) الأربعة في بيوتهم:' },
+        { id: 7, level: 1, type: 'family', tag: 'عائلة الحرف', emoji: '🐘', letter: 'ف', example: 'فِيل', prompt: 'رتّب إخوة حرف الفاء (ف) الأربعة في بيوتهم:' },
+        { id: 8, level: 1, type: 'family', tag: 'عائلة الحرف', emoji: '📚', letter: 'ك', example: 'كِتَاب', prompt: 'رتّب إخوة حرف الكاف (ك) الأربعة في بيوتهم:' },
+
+        // 9-14: صحّح للروبوت (1 wrong positional tile -> choose right form)
+        { id: 9, level: 1, type: 'robot', tag: 'صحّح للروبوت', emoji: '🌙', word: 'قَمَر', wrongIdx: 1, wrongDisplay: 'مَ', options: ['مَ', 'مَـ', 'ـمَـ'], answer: 'ـمَـ', prompt: 'أخطأ الروبوت في وسط «قَمَر»! اختر القطعة الصحيحة:' },
+        { id: 10, level: 1, type: 'robot', tag: 'صحّح للروبوت', emoji: '🐪', word: 'جَمَل', wrongIdx: 0, wrongDisplay: 'جَ', options: ['جَـ', 'ـجَـ', 'ـجَ'], answer: 'جَـ', prompt: 'أخطأ الروبوت في أول «جَمَل»! اختر القطعة الصحيحة:' },
+        { id: 11, level: 1, type: 'robot', tag: 'صحّح للروبوت', emoji: '🐟', word: 'سَمَك', wrongIdx: 2, wrongDisplay: 'ك', options: ['كـ', 'ـك', 'ـكـ'], answer: 'ـك', prompt: 'أخطأ الروبوت في آخر «سَمَك»! اختر القطعة الصحيحة:' },
+        { id: 12, level: 1, type: 'robot', tag: 'صحّح للروبوت', emoji: '🍯', word: 'عَسَل', wrongIdx: 1, wrongDisplay: 'سَ', options: ['سَـ', 'ـسَ', 'ـسَـ'], answer: 'ـسَـ', prompt: 'أخطأ الروبوت في وسط «عَسَل»! اختر القطعة الصحيحة:' },
+        { id: 13, level: 1, type: 'robot', tag: 'صحّح للروبوت', emoji: '✏️', word: 'قَلَم', wrongIdx: 1, wrongDisplay: 'لَ', options: ['ـلَـ', 'لَـ', 'ـلَ'], answer: 'ـلَـ', prompt: 'أخطأ الروبوت في وسط «قَلَم»! اختر القطعة الصحيحة:' },
+        { id: 14, level: 1, type: 'robot', tag: 'صحّح للروبوت', emoji: '🌊', word: 'بَحْر', wrongIdx: 1, wrongDisplay: 'حْ', options: ['حْـ', 'ـحْـ', 'ـحْ'], answer: 'ـحْـ', prompt: 'أخطأ الروبوت في وسط «بَحْر»! اختر القطعة الصحيحة:' },
+
+        // 15-18: شرطي الحروف الرافسة
+        { id: 15, level: 1, type: 'raafisa', tag: 'شرطي الرافسة', emoji: '🦁', word: 'أَسَد', raafisaLetter: 'أَ', missingIdx: 1, options: ['سَـ', 'ـسَـ', 'ـسَ'], answer: 'سَـ', prompt: 'الحرف (أ) رافس لا يمسك ما بعده! اختر شكل السين:' },
+        { id: 16, level: 1, type: 'raafisa', tag: 'شرطي الرافسة', emoji: '🌹', word: 'وَرْد', raafisaLetter: 'وَ', missingIdx: 1, options: ['ـرْ', 'رْ', 'رْـ'], answer: 'رْ', prompt: 'الواو (و) رافسة لا تمسك ما بعدها! اختر شكل الراء:' },
+        { id: 17, level: 1, type: 'raafisa', tag: 'شرطي الرافسة', emoji: '🪙', word: 'ذَهَب', raafisaLetter: 'ذَ', missingIdx: 1, options: ['ـهَـ', 'هَـ', 'ـهَ'], answer: 'هَـ', prompt: 'الذال (ذ) رافسة! كيف يكتب حرف الهاء بعدها؟' },
+        { id: 18, level: 1, type: 'raafisa', tag: 'شرطي الرافسة', emoji: '🐰', word: 'أَرْنَب', raafisaLetter: 'رْ', missingIdx: 2, options: ['ـنَـ', 'ـنَ', 'نَـ'], answer: 'نَـ', prompt: 'الراء (ر) رافسة لا تمسك النون! اختر القطعة الصحيحة:' },
+
+        // 19-24: جسر الموضع الصحيح
+        { id: 19, level: 1, type: 'bridge', tag: 'جسر الموضع', emoji: '📖', word: 'كِتَاب', missingIdx: 3, options: ['ب', 'ـب', 'بـ'], answer: 'ب', prompt: 'اختر قطعة حرف الباء الصحيحة بعد الألف الرافسة:' },
+        { id: 20, level: 1, type: 'bridge', tag: 'جسر الموضع', emoji: '☀️', word: 'شَمْس', missingIdx: 1, options: ['مـ', 'ـمْـ', 'ـمْ'], answer: 'ـمْـ', prompt: 'أكمل جسر كلمة «شَمْس» بالقطعة المناسبة للوسط:' },
+        { id: 21, level: 1, type: 'bridge', tag: 'جسر الموضع', emoji: '⭐', word: 'نَجْم', missingIdx: 2, options: ['م', 'مـ', 'ـم'], answer: 'ـم', prompt: 'أكمل جسر كلمة «نَجْم» بالقطعة المناسبة للآخر:' },
+        { id: 22, level: 1, type: 'bridge', tag: 'جسر الموضع', emoji: '🍌', word: 'مَوْز', missingIdx: 2, options: ['ز', 'ـز', 'زـ'], answer: 'ز', prompt: 'اختر شكل حرف الزاي الصحيح بعد الواو الرافسة:' },
+        { id: 23, level: 1, type: 'bridge', tag: 'جسر الموضع', emoji: '🏡', word: 'بَيْت', missingIdx: 1, options: ['يْـ', 'ـيْـ', 'ـيْ'], answer: 'ـيْـ', prompt: 'أكمل جسر كلمة «بَيْت» بقطعة الياء الوسطية:' },
+        { id: 24, level: 1, type: 'bridge', tag: 'جسر الموضع', emoji: '🐴', word: 'حِصَان', missingIdx: 0, options: ['حِـ', 'ـحِـ', 'حِ'], answer: 'حِـ', prompt: 'أكمل بداية كلمة «حِصَان» بقطعة الحاء الصحيحة:' },
+
+        // ==================== LEVEL 2 (25 - 48): أصوات وحركات الحروف [NEW LEVEL] ====================
+        // 25-30: قطار الحركات والسكون (فتحة، ضمة، كسرة، سكون)
+        { id: 25, level: 2, type: 'vowel-train', tag: 'قطار الحركات والسكون', emoji: '🦆', letter: 'ب', note: 'حرف متصل', items: ['بَ', 'بُ', 'بِ', 'بْ'], prompt: 'رتّب أصوات حرف الباء (ب) مع الحركات القصيرة والسكون:' },
+        { id: 26, level: 2, type: 'vowel-train', tag: 'قطار الحركات والسكون', emoji: '🦁', letter: 'أ', note: 'نزول الهمزة مع الكسرة', items: ['أَ', 'أُ', 'إِ', 'أْ'], prompt: 'رتّب أصوات الألف (انتبه لنزول الهمزة تحت الألف مع الكسرة!):' },
+        { id: 27, level: 2, type: 'vowel-train', tag: 'قطار الحركات والسكون', emoji: '🌹', letter: 'ر', note: 'حرف رافس', items: ['رَ', 'رُ', 'رِ', 'رْ'], prompt: 'رتّب أصوات حرف الراء (ر) مع الحركات القصيرة والسكون:' },
+        { id: 28, level: 2, type: 'vowel-train', tag: 'قطار الحركات والسكون', emoji: '📚', letter: 'ك', note: 'يتغير شكله بالاتصال', items: ['كَ', 'كُ', 'كِ', 'كْ'], prompt: 'رتّب أصوات حرف الكاف (ك) مع الحركات القصيرة والسكون:' },
+        { id: 29, level: 2, type: 'vowel-train', tag: 'قطار الحركات والسكون', emoji: '🍇', letter: 'ع', note: 'يتغير شكله بالاتصال', items: ['عَ', 'عُ', 'عِ', 'عْ'], prompt: 'رتّب أصوات حرف العين (ع) مع الحركات القصيرة والسكون:' },
+        { id: 30, level: 2, type: 'vowel-train', tag: 'قطار الحركات والسكون', emoji: '🌙', letter: 'ه', note: 'يتغير شكله بالاتصال', items: ['هَ', 'هُ', 'هِ', 'هْ'], prompt: 'رتّب أصوات حرف الهاء (ه) مع الحركات القصيرة والسكون:' },
+
+        // 31-36: صوت قصير ← مد طويل
+        { id: 31, level: 2, type: 'short-to-long', tag: 'قصير ← مد طويل', emoji: '🦆', letter: 'ب', note: 'حرف متصل بالمد', shorts: ['بَ', 'بُ', 'بِ'], longs: ['بَا', 'بُو', 'بِي'], prompt: 'مدّ أصوات الباء القصيرة إلى مقاطع مد طويلة:' },
+        { id: 32, level: 2, type: 'short-to-long', tag: 'قصير ← مد طويل', emoji: '🐻', letter: 'د', note: 'رافس لا يمسك المد', shorts: ['دَ', 'دُ', 'دِ'], longs: ['دَا', 'دُو', 'دِي'], prompt: 'الدال رافس لا يمسك المد! طابق كل صوت قصير بمده الطويل:' },
+        { id: 33, level: 2, type: 'short-to-long', tag: 'قصير ← مد طويل', emoji: '🍋', letter: 'ل', note: 'اللام ألف قطعة واحدة', shorts: ['لَ', 'لُ', 'لِ'], longs: ['لَا', 'لُو', 'لِي'], prompt: 'انتبه: اللام مع ألف المد تصبح قطعة واحدة (لَا)!' },
+        { id: 34, level: 2, type: 'short-to-long', tag: 'قصير ← مد طويل', emoji: '🦁', letter: 'أ', note: 'ألف مد آ وهمزة مكسورة', shorts: ['أَ', 'أُ', 'إِ'], longs: ['آ', 'أُو', 'إِي'], prompt: 'انتبه لألف المد (آ) والهمزة المكسورة! طابق المدود:' },
+        { id: 35, level: 2, type: 'short-to-long', tag: 'قصير ← مد طويل', emoji: '📚', letter: 'ك', note: 'يتغير شكله مع المد', shorts: ['كَ', 'كُ', 'كِ'], longs: ['كَا', 'كُو', 'كِي'], prompt: 'لاحظ تغيّر شكل الكاف عند الاتصال بالمد! رتّب المقاطع:' },
+        { id: 36, level: 2, type: 'short-to-long', tag: 'قصير ← مد طويل', emoji: '🍇', letter: 'ع', note: 'يتغير شكله مع المد', shorts: ['عَ', 'عُ', 'عِ'], longs: ['عَا', 'عُو', 'عِي'], prompt: 'لاحظ تغيّر شكل العين عند الاتصال بالمد! رتّب المقاطع:' },
+
+        // 37-42: جرس التنوين (بً بٌ بٍ)
+        { id: 37, level: 2, type: 'tanween-bell', tag: 'جرس التنوين', emoji: '🔔', letter: 'ب', note: 'حرف متصل', items: ['بً', 'بٌ', 'بٍ'], prompt: 'رتّب أنواع التنوين الثلاثة (الفتح، الضم، الكسر) لحرف الباء:' },
+        { id: 38, level: 2, type: 'tanween-bell', tag: 'جرس التنوين', emoji: '🔔', letter: 'د', note: 'حرف رافس', items: ['دً', 'دٌ', 'دٍ'], prompt: 'رتّب أنواع التنوين الثلاثة لحرف الدال الرافس:' },
+        { id: 39, level: 2, type: 'tanween-bell', tag: 'جرس التنوين', emoji: '🔔', letter: 'س', note: 'حرف متصل', items: ['سً', 'سٌ', 'سٍ'], prompt: 'رتّب أنواع التنوين الثلاثة لحرف السين:' },
+        { id: 40, level: 2, type: 'tanween-bell', tag: 'جرس التنوين', emoji: '🔔', letter: 'ل', note: 'حرف اللام', items: ['لً', 'لٌ', 'لٍ'], prompt: 'رتّب أنواع التنوين الثلاثة لحرف اللام:' },
+        { id: 41, level: 2, type: 'tanween-bell', tag: 'جرس التنوين', emoji: '🍎', letter: 'ت', note: 'تاء مفتوحة', items: ['تً', 'تٌ', 'تٍ'], prompt: 'رتّب أنواع التنوين الثلاثة للتاء المفتوحة (ت):' },
+        { id: 42, level: 2, type: 'tanween-bell', tag: 'جرس التنوين', emoji: '⚽', letter: 'ة', note: 'تاء مربوطة آخر الكلمة', items: ['ةً', 'ةٌ', 'ةٍ'], prompt: 'التاء المربوطة تأتي آخر الكلمة وتقبل التنوين ولا تُمد! رتّبها:' },
+
+        // 43-48: لوحة الأصوات الـ 10 الكاملة (3 صفوف: حركات وسكون | مدود | تنوين)
+        { id: 43, level: 2, type: 'ten-sounds', tag: 'لوحة الأصوات الـ 10', emoji: '🎼', letter: 'ب', note: 'الباء القياسي', rows: [['بَ', 'بُ', 'بِ', 'بْ'], ['بَا', 'بُو', 'بِي'], ['بً', 'بٌ', 'بٍ']], missing: ['بِ', 'بُو', 'بً'], prompt: 'أكمل الأصوات الثلاثة الناقصة في لوحة حرف الباء:' },
+        { id: 44, level: 2, type: 'ten-sounds', tag: 'لوحة الأصوات الـ 10', emoji: '🎼', letter: 'د', note: 'الدال الرافس', rows: [['دَ', 'دُ', 'دِ', 'دْ'], ['دَا', 'دُو', 'دِي'], ['دً', 'دٌ', 'دٍ']], missing: ['دُ', 'دَا', 'دٍ'], prompt: 'أكمل الأصوات الثلاثة الناقصة في لوحة حرف الدال:' },
+        { id: 45, level: 2, type: 'ten-sounds', tag: 'لوحة الأصوات الـ 10', emoji: '🎼', letter: 'ل', note: 'اللام واللام ألف', rows: [['لَ', 'لُ', 'لِ', 'لْ'], ['لَا', 'لُو', 'لِي'], ['لً', 'لٌ', 'لٍ']], missing: ['لْ', 'لَا', 'لٌ'], prompt: 'أكمل الأصوات الثلاثة الناقصة في لوحة اللام (مع لَا):' },
+        { id: 46, level: 2, type: 'ten-sounds', tag: 'لوحة الأصوات الـ 10', emoji: '🎼', letter: 'أ', note: 'الألف والهمزة', rows: [['أَ', 'أُ', 'إِ', 'أْ'], ['آ', 'أُو', 'إِي'], ['أً', 'أٌ', 'إٍ']], missing: ['إِ', 'آ', 'أٌ'], prompt: 'أكمل الأصوات الثلاثة الناقصة في لوحة الألف والهمزة:' },
+        { id: 47, level: 2, type: 'ten-sounds', tag: 'لوحة الأصوات الـ 10', emoji: '🎼', letter: 'ك', note: 'الكاف المتغير', rows: [['كَ', 'كُ', 'كِ', 'كْ'], ['كَا', 'كُو', 'كِي'], ['كً', 'كٌ', 'كٍ']], missing: ['كَ', 'كِي', 'كً'], prompt: 'أكمل الأصوات الثلاثة الناقصة في لوحة حرف الكاف:' },
+        { id: 48, level: 2, type: 'ten-sounds', tag: 'لوحة الأصوات الـ 10', emoji: '🎼', letter: 'ه', note: 'الهاء المتغير', rows: [['هَ', 'هُ', 'هِ', 'هْ'], ['هَا', 'هُو', 'هِي'], ['هً', 'هٌ', 'هٍ']], missing: ['هُ', 'هَا', 'هٍ'], prompt: 'أكمل الأصوات الثلاثة الناقصة في لوحة حرف الهاء:' },
+
+        // ==================== LEVEL 3 (49 - 72): الحركات والمدود في الكلمات ====================
+        // 49-56: قطار الحركات القصيرة
+        { id: 49, level: 3, type: 'haraka', tag: 'قطار الحركات', emoji: '🦁', word: 'أَسَد', missingIdx: 0, options: ['أَ', 'أُ', 'إِ'], answer: 'أَ', prompt: 'اختر الحركة القصيرة الصحيحة لبداية كلمة «أَسَد»:' },
+        { id: 50, level: 3, type: 'haraka', tag: 'قطار الحركات', emoji: '🏰', word: 'بُرْج', missingIdx: 0, options: ['بَـ', 'بُـ', 'بِـ'], answer: 'بُـ', prompt: 'اختر الحركة القصيرة الصحيحة لبداية كلمة «بُرْج»:' },
+        { id: 51, level: 3, type: 'haraka', tag: 'قطار الحركات', emoji: '🍈', word: 'تِين', missingIdx: 0, options: ['تَـ', 'تُـ', 'تِـ'], answer: 'تِـ', prompt: 'اختر الحركة القصيرة الصحيحة لبداية كلمة «تِين»:' },
+        { id: 52, level: 3, type: 'haraka', tag: 'قطار الحركات', emoji: '🐪', word: 'جَمَل', missingIdx: 0, options: ['جَـ', 'جُـ', 'جِـ'], answer: 'جَـ', prompt: 'اختر الحركة القصيرة الصحيحة لبداية كلمة «جَمَل»:' },
+        { id: 53, level: 3, type: 'haraka', tag: 'قطار الحركات', emoji: '🐻', word: 'دُبّ', missingIdx: 0, options: ['دَ', 'دُ', 'دِ'], answer: 'دُ', prompt: 'اختر الحركة القصيرة الصحيحة لبداية كلمة «دُبّ»:' },
+        { id: 54, level: 3, type: 'haraka', tag: 'قطار الحركات', emoji: '🐟', word: 'سَمَك', missingIdx: 0, options: ['سَـ', 'سُـ', 'سِـ'], answer: 'سَـ', prompt: 'اختر الحركة القصيرة الصحيحة لبداية كلمة «سَمَك»:' },
+        { id: 55, level: 3, type: 'haraka', tag: 'قطار الحركات', emoji: '🐘', word: 'فِيل', missingIdx: 0, options: ['فَـ', 'فُـ', 'فِـ'], answer: 'فِـ', prompt: 'اختر الحركة القصيرة الصحيحة لبداية كلمة «فِيل»:' },
+        { id: 56, level: 3, type: 'haraka', tag: 'قطار الحركات', emoji: '⚽', word: 'كُرَة', missingIdx: 0, options: ['كَـ', 'كُـ', 'كِـ'], answer: 'كُـ', prompt: 'اختر الحركة القصيرة الصحيحة لبداية كلمة «كُرَة»:' },
+
+        // 57-64: مختبر المدود الطويلة (ا / و / ي)
+        { id: 57, level: 3, type: 'madd', tag: 'مختبر المدود', emoji: '🚪', word: 'بَاب', missingIdx: 1, options: ['ـا', 'ـو', 'ـيـ'], answer: 'ـا', prompt: 'الفتحة تحب الألف! اختر حرف المد المناسب لـ «بَاب»:' },
+        { id: 58, level: 3, type: 'madd', tag: 'مختبر المدود', emoji: '🫐', word: 'تُوت', missingIdx: 1, options: ['ـا', 'ـو', 'ـيـ'], answer: 'ـو', prompt: 'الضمة تحب الواو! اختر حرف المد المناسب لـ «تُوت»:' },
+        { id: 59, level: 3, type: 'madd', tag: 'مختبر المدود', emoji: '🐘', word: 'فِيل', missingIdx: 1, options: ['ـا', 'ـو', 'ـيـ'], answer: 'ـيـ', prompt: 'الكسرة تحب الياء! اختر حرف المد المناسب لـ «فِيل»:' },
+        { id: 60, level: 3, type: 'madd', tag: 'مختبر المدود', emoji: '🏠', word: 'دَار', missingIdx: 1, options: ['ا', 'و', 'يـ'], answer: 'ا', prompt: 'أكمل المد بالألف بعد الدال الرافسة في «دَار»:' },
+        { id: 61, level: 3, type: 'madd', tag: 'مختبر المدود', emoji: '💡', word: 'نُور', missingIdx: 1, options: ['ـا', 'ـو', 'ـيـ'], answer: 'ـو', prompt: 'أكمل الصوت الطويل بحرف المد المناسب في «نُور»:' },
+        { id: 62, level: 3, type: 'madd', tag: 'مختبر المدود', emoji: '🐓', word: 'دِيك', missingIdx: 1, options: ['ا', 'و', 'يـ'], answer: 'يـ', prompt: 'أكمل المد بالياء بعد الدال الرافسة في «دِيك»:' },
+        { id: 63, level: 3, type: 'madd', tag: 'مختبر المدود', emoji: '👑', word: 'تَاج', missingIdx: 1, options: ['ـا', 'ـو', 'ـيـ'], answer: 'ـا', prompt: 'أكمل الصوت الطويل بحرف المد المناسب في «تَاج»:' },
+        { id: 64, level: 3, type: 'madd', tag: 'مختبر المدود', emoji: '🐳', word: 'حُوت', missingIdx: 1, options: ['ـا', 'ـو', 'ـيـ'], answer: 'ـو', prompt: 'أكمل الصوت الطويل بحرف المد المناسب في «حُوت»:' },
+
+        // 65-68: ساحر المعاني (1 haraka changes meaning)
+        { id: 65, level: 3, type: 'magic', tag: 'ساحر المعاني', emoji: '🚩', pairText: 'عَلَم (راية) ≠ عِلْم (معرفة)', word: 'عَلَم', missingIdx: 0, options: ['عَـ', 'عِـ', 'عُـ'], answer: 'عَـ', prompt: 'نريد كلمة «عَلَم» (راية ترفرف)! اختر الحركة الصحيحة:' },
+        { id: 66, level: 3, type: 'magic', tag: 'ساحر المعاني', emoji: '👴', pairText: 'جَدّ (أبو الأب) ≠ جِدّ (اجتهاد)', word: 'جَدّ', missingIdx: 0, options: ['جَـ', 'جِـ', 'جُـ'], answer: 'جَـ', prompt: 'نريد كلمة «جَدّ» (الجد الحنون)! اختر الحركة الصحيحة:' },
+        { id: 67, level: 3, type: 'magic', tag: 'ساحر المعاني', emoji: '🌾', pairText: 'بَرّ (يابسة) ≠ بُرّ (قمح)', word: 'بُرّ', missingIdx: 0, options: ['بَـ', 'بُـ', 'بِـ'], answer: 'بُـ', prompt: 'نريد كلمة «بُرّ» (سنابل القمح)! اختر الحركة الصحيحة:' },
+        { id: 68, level: 3, type: 'magic', tag: 'ساحر المعاني', emoji: '📜', pairText: 'شَعْر (الرأس) ≠ شِعْر (قصيدة)', word: 'شِعْر', missingIdx: 0, options: ['شَـ', 'شِـ', 'شُـ'], answer: 'شِـ', prompt: 'نريد كلمة «شِعْر» (قصيدة جميلة)! اختر الحركة الصحيحة:' },
+
+        // 69-72: محطة السكون
+        { id: 69, level: 3, type: 'sukoon', tag: 'محطة السكون', emoji: '🌕', word: 'بَدْر', missingIdx: 1, options: ['ـدَ', 'ـدْ', 'ـدُ'], answer: 'ـدْ', prompt: 'أين القطعة الساكنة (ْ) في كلمة «بَدْر»؟ اخترها:' },
+        { id: 70, level: 3, type: 'sukoon', tag: 'محطة السكون', emoji: '☀️', word: 'شَمْس', missingIdx: 1, options: ['ـمَـ', 'ـمِـ', 'ـمْـ'], answer: 'ـمْـ', prompt: 'اختر قطعة الحرف الساكن (ْ) لإكمال كلمة «شَمْس»:' },
+        { id: 71, level: 3, type: 'sukoon', tag: 'محطة السكون', emoji: '⭐', word: 'نَجْم', missingIdx: 1, options: ['ـجْـ', 'ـجَـ', 'ـجُـ'], answer: 'ـجْـ', prompt: 'اختر قطعة الحرف الساكن (ْ) لإكمال كلمة «نَجْم»:' },
+        { id: 72, level: 3, type: 'sukoon', tag: 'محطة السكون', emoji: '🐶', word: 'كَلْب', missingIdx: 1, options: ['ـلَـ', 'ـلُـ', 'ـلْـ'], answer: 'ـلْـ', prompt: 'اختر قطعة الحرف الساكن (ْ) لإكمال كلمة «كَلْب»:' },
+
+        // ==================== LEVEL 4 (73 - 96): تركيب الكلمات وتشكيلها ====================
+        // 73-82: لغز الصورة - 3 حروف
+        { id: 73, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '🦁', word: 'أَسَد', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (أَسَد):' },
+        { id: 74, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '🌙', word: 'قَمَر', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (قَمَر):' },
+        { id: 75, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '🐪', word: 'جَمَل', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (جَمَل):' },
+        { id: 76, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '🍯', word: 'عَسَل', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (عَسَل):' },
+        { id: 77, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '✏️', word: 'قَلَم', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (قَلَم):' },
+        { id: 78, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '🐟', word: 'سَمَك', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (سَمَك):' },
+        { id: 79, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '🐝', word: 'نَحْل', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (نَحْل):' },
+        { id: 80, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '🌹', word: 'وَرْد', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (وَرْد):' },
+        { id: 81, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '🏡', word: 'بَيْت', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (بَيْت):' },
+        { id: 82, level: 4, type: 'assemble', tag: 'لغز 3 حروف', emoji: '🌊', word: 'بَحْر', prompt: 'رتّب القطع الملونة لتركيب اسم الصورة (بَحْر):' },
+
+        // 83-90: مهندس الكلمات - 4 حروف
+        { id: 83, level: 4, type: 'assemble', tag: 'مهندس 4 حروف', emoji: '📖', word: 'كِتَاب', prompt: 'رَكِّب كلمة «كِتَاب» من 4 قطع (انتبه للألف الرافسة):' },
+        { id: 84, level: 4, type: 'assemble', tag: 'مهندس 4 حروف', emoji: '🌸', word: 'زَهْرَة', prompt: 'رَكِّب كلمة «زَهْرَة» من 4 قطع بترتيبها الصحيح:' },
+        { id: 85, level: 4, type: 'assemble', tag: 'مهندس 4 حروف', emoji: '🚂', word: 'قِطَار', prompt: 'رَكِّب كلمة «قِطَار» من 4 قطع بترتيبها الصحيح:' },
+        { id: 86, level: 4, type: 'assemble', tag: 'مهندس 4 حروف', emoji: '🐑', word: 'خَرُوف', prompt: 'رَكِّب كلمة «خَرُوف» من 4 قطع (الراء والواو رافستان):' },
+        { id: 87, level: 4, type: 'assemble', tag: 'مهندس 4 حروف', emoji: '🐝', word: 'نَحْلَة', prompt: 'رَكِّب كلمة «نَحْلَة» من 4 قطع متصلة:' },
+        { id: 88, level: 4, type: 'assemble', tag: 'مهندس 4 حروف', emoji: '🐰', word: 'أَرْنَب', prompt: 'رَكِّب كلمة «أَرْنَب» من 4 قطع (الألف والراء رافستان):' },
+        { id: 89, level: 4, type: 'assemble', tag: 'مهندس 4 حروف', emoji: '🦊', word: 'ثَعْلَب', prompt: 'رَكِّب كلمة «ثَعْلَب» من 4 قطع متصلة:' },
+        { id: 90, level: 4, type: 'assemble', tag: 'مهندس 4 حروف', emoji: '🐸', word: 'ضِفْدَع', prompt: 'رَكِّب كلمة «ضِفْدَع» من 4 قطع (انتبه للدال الرافسة):' },
+
+        // 91-96: تحدي الشدّة والتنوين
+        { id: 91, level: 4, type: 'assemble', tag: 'شدّة وتنوين', emoji: '🐱', word: 'قِطَّةٌ', prompt: 'رَكِّب كلمة «قِطَّةٌ» مع الشدّة وتنوين الضم:' },
+        { id: 92, level: 4, type: 'assemble', tag: 'شدّة وتنوين', emoji: '🦆', word: 'بَطَّةٌ', prompt: 'رَكِّب كلمة «بَطَّةٌ» مع الشدّة وتنوين الضم:' },
+        { id: 93, level: 4, type: 'assemble', tag: 'شدّة وتنوين', emoji: '🐻', word: 'دُبٌّ', prompt: 'رَكِّب كلمة «دُبٌّ» مع الشدّة وتنوين الضم:' },
+        { id: 94, level: 4, type: 'assemble', tag: 'شدّة وتنوين', emoji: '🍎', word: 'تُفَّاحٌ', prompt: 'رَكِّب كلمة «تُفَّاحٌ» مع الشدّة وتنوين الضم:' },
+        { id: 95, level: 4, type: 'assemble', tag: 'شدّة وتنوين', emoji: '🍓', word: 'رُمَّانٌ', prompt: 'رَكِّب كلمة «رُمَّانٌ» مع الشدّة وتنوين الضم:' },
+        { id: 96, level: 4, type: 'assemble', tag: 'شدّة وتنوين', emoji: '🪜', word: 'سُلَّمٌ', prompt: 'رَكِّب كلمة «سُلَّمٌ» مع الشدّة وتنوين الضم:' },
+
+        // ==================== LEVEL 5 (97 - 120): الضمائر وأسماء الإشارة (ALL <= 8 LETTERS!) ====================
+        // 97-104: أنا / نحن / أنتَ / أنتِ
+        { id: 97, level: 5, type: 'pronoun', tag: 'من يتحدث؟', emoji: '📖', pronoun: 'أَنَا', rest: 'أَقْرَأُ', options: ['أَنَا', 'نَحْنُ'], prompt: 'طفل واحد يتحدث عن نفسه! اختر الضمير المناسب:' },
+        { id: 98, level: 5, type: 'pronoun', tag: 'من يتحدث؟', emoji: '🎨', pronoun: 'أَنَا', rest: 'أَرْسُمُ', options: ['أَنَا', 'نَحْنُ'], prompt: 'تحدث عن نفسك بالرسم! اختر الضمير المناسب:' },
+        { id: 99, level: 5, type: 'pronoun', tag: 'من يتحدث؟', emoji: '⚽', pronoun: 'أَنَا', rest: 'أَلْعَبُ', options: ['أَنَا', 'نَحْنُ'], prompt: 'طفل واحد يلعب بالكرة! اختر الضمير المناسب:' },
+        { id: 100, level: 5, type: 'pronoun', tag: 'من يتحدث؟', emoji: '🤸', pronoun: 'نَحْنُ', rest: 'نَلْعَبُ', options: ['أَنَا', 'نَحْنُ'], prompt: 'مجموعة أصدقاء يلعبون معاً! اختر الضمير المناسب:' },
+        { id: 101, level: 5, type: 'pronoun', tag: 'من يتحدث؟', emoji: '📚', pronoun: 'نَحْنُ', rest: 'نَقْرَأُ', options: ['أَنَا', 'نَحْنُ'], prompt: 'أصدقاء يقرؤون معاً! اختر الضمير المناسب:' },
+        { id: 102, level: 5, type: 'pronoun', tag: 'من يتحدث؟', emoji: '🦸‍♂️', pronoun: 'أَنْتَ', rest: 'بَطَلٌ', options: ['أَنْتَ', 'أَنْتِ'], prompt: 'نخاطب ولداً شجاعاً! اختر الضمير المناسب:' },
+        { id: 103, level: 5, type: 'pronoun', tag: 'من يتحدث؟', emoji: '🦸‍♀️', pronoun: 'أَنْتِ', rest: 'بَطَلَةٌ', options: ['أَنْتَ', 'أَنْتِ'], prompt: 'نخاطب بنتاً شجاعة! اختر الضمير المناسب:' },
+        { id: 104, level: 5, type: 'pronoun', tag: 'من يتحدث؟', emoji: '🧠', pronoun: 'أَنْتَ', rest: 'ذَكِيٌّ', options: ['أَنْتَ', 'أَنْتِ'], prompt: 'نخاطب ولداً متفوقاً! اختر الضمير المناسب:' },
+
+        // 105-112: هو / هي
+        { id: 105, level: 5, type: 'pronoun', tag: 'من هذا البطل؟', emoji: '✍️', pronoun: 'هُوَ', rest: 'يَكْتُبُ', options: ['هُوَ', 'هِيَ'], prompt: 'ولد يكتب واجبه! اختر الضمير المناسب:' },
+        { id: 106, level: 5, type: 'pronoun', tag: 'من هذا البطل؟', emoji: '📝', pronoun: 'هِيَ', rest: 'تَكْتُبُ', options: ['هُوَ', 'هِيَ'], prompt: 'بنت تكتب بخط جميل! اختر الضمير المناسب:' },
+        { id: 107, level: 5, type: 'pronoun', tag: 'من هذا البطل؟', emoji: '🏃', pronoun: 'هُوَ', rest: 'يَجْرِي', options: ['هُوَ', 'هِيَ'], prompt: 'ولد يجري بسرعة! اختر الضمير المناسب:' },
+        { id: 108, level: 5, type: 'pronoun', tag: 'من هذا البطل؟', emoji: '🖌️', pronoun: 'هِيَ', rest: 'تَرْسُمُ', options: ['هُوَ', 'هِيَ'], prompt: 'بنت ترسم لوحة ملونة! اختر الضمير المناسب:' },
+        { id: 109, level: 5, type: 'pronoun', tag: 'من هذا البطل؟', emoji: '🏊', pronoun: 'هُوَ', rest: 'يَسْبَحُ', options: ['هُوَ', 'هِيَ'], prompt: 'ولد يسبح بمهارة! اختر الضمير المناسب:' },
+        { id: 110, level: 5, type: 'pronoun', tag: 'من هذا البطل؟', emoji: '👩‍🎓', pronoun: 'هِيَ', rest: 'تَقْرَأُ', options: ['هُوَ', 'هِيَ'], prompt: 'بنت تقرأ قصة شيقة! اختر الضمير المناسب:' },
+        { id: 111, level: 5, type: 'pronoun', tag: 'من هذا البطل؟', emoji: '👦', pronoun: 'هُوَ', rest: 'وَلَدٌ', options: ['هُوَ', 'هِيَ'], prompt: 'أكمل الجملة بالضمير المناسب للمذكر:' },
+        { id: 112, level: 5, type: 'pronoun', tag: 'من هذا البطل؟', emoji: '👧', pronoun: 'هِيَ', rest: 'بِنْتٌ', options: ['هُوَ', 'هِيَ'], prompt: 'أكمل الجملة بالضمير المناسب للمؤنث:' },
+
+        // 113-120: إشارة سحرية - هذا / هذه
+        { id: 113, level: 5, type: 'pronoun', tag: 'إشارة سحرية', emoji: '🦁', pronoun: 'هَذَا', rest: 'أَسَدٌ', options: ['هَذَا', 'هَذِهِ'], prompt: 'أشر إلى الأسد (مذكر) باسم الإشارة الصحيح:' },
+        { id: 114, level: 5, type: 'pronoun', tag: 'إشارة سحرية', emoji: '🦆', pronoun: 'هَذِهِ', rest: 'بَطَّةٌ', options: ['هَذَا', 'هَذِهِ'], prompt: 'أشر إلى البطة (مؤنث) باسم الإشارة الصحيح:' },
+        { id: 115, level: 5, type: 'pronoun', tag: 'إشارة سحرية', emoji: '✏️', pronoun: 'هَذَا', rest: 'قَلَمٌ', options: ['هَذَا', 'هَذِهِ'], prompt: 'أشر إلى القلم (مذكر) باسم الإشارة الصحيح:' },
+        { id: 116, level: 5, type: 'pronoun', tag: 'إشارة سحرية', emoji: '⚽', pronoun: 'هَذِهِ', rest: 'كُرَةٌ', options: ['هَذَا', 'هَذِهِ'], prompt: 'أشر إلى الكرة (مؤنث) باسم الإشارة الصحيح:' },
+        { id: 117, level: 5, type: 'pronoun', tag: 'إشارة سحرية', emoji: '🏡', pronoun: 'هَذَا', rest: 'بَيْتٌ', options: ['هَذَا', 'هَذِهِ'], prompt: 'أشر إلى البيت (مذكر) باسم الإشارة الصحيح:' },
+        { id: 118, level: 5, type: 'pronoun', tag: 'إشارة سحرية', emoji: '🐱', pronoun: 'هَذِهِ', rest: 'قِطَّةٌ', options: ['هَذَا', 'هَذِهِ'], prompt: 'أشر إلى القطة (مؤنث) باسم الإشارة الصحيح:' },
+        { id: 119, level: 5, type: 'pronoun', tag: 'إشارة سحرية', emoji: '🐪', pronoun: 'هَذَا', rest: 'جَمَلٌ', options: ['هَذَا', 'هَذِهِ'], prompt: 'أشر إلى الجمل (مذكر) باسم الإشارة الصحيح:' },
+        { id: 120, level: 5, type: 'pronoun', tag: 'إشارة سحرية', emoji: '☀️', pronoun: 'هَذِهِ', rest: 'شَمْسٌ', options: ['هَذَا', 'هَذِهِ'], prompt: 'أشر إلى الشمس (مؤنث) باسم الإشارة الصحيح:' },
+
+        // ==================== LEVEL 6 (121 - 144): القواعد وبناء الجمل ====================
+        // 121-126: الشمس أم القمر؟ (اللام الشمسية والقمرية)
+        { id: 121, level: 6, type: 'lam', tag: 'شمس أم قمر؟', emoji: '☀️', baseWord: 'شَمْسُ', fullWord: 'الشَّمْسُ', answer: 'شمسية', prompt: 'أضف (الـ) ثم حدد نوع اللام في «الشَّمْسُ»:' },
+        { id: 122, level: 6, type: 'lam', tag: 'شمس أم قمر؟', emoji: '🌙', baseWord: 'قَمَرُ', fullWord: 'الْقَمَرُ', answer: 'قمرية', prompt: 'أضف (الـ) ثم حدد نوع اللام في «الْقَمَرُ»:' },
+        { id: 123, level: 6, type: 'lam', tag: 'شمس أم قمر؟', emoji: '🫐', baseWord: 'تُوتُ', fullWord: 'التُّوتُ', answer: 'شمسية', prompt: 'أضف (الـ) ثم حدد نوع اللام في «التُّوتُ»:' },
+        { id: 124, level: 6, type: 'lam', tag: 'شمس أم قمر؟', emoji: '🌊', baseWord: 'بَحْرُ', fullWord: 'الْبَحْرُ', answer: 'قمرية', prompt: 'أضف (الـ) ثم حدد نوع اللام في «الْبَحْرُ»:' },
+        { id: 125, level: 6, type: 'lam', tag: 'شمس أم قمر؟', emoji: '🐟', baseWord: 'سَمَكُ', fullWord: 'السَّمَكُ', answer: 'شمسية', prompt: 'أضف (الـ) ثم حدد نوع اللام في «السَّمَكُ»:' },
+        { id: 126, level: 6, type: 'lam', tag: 'شمس أم قمر؟', emoji: '🌹', baseWord: 'وَرْدُ', fullWord: 'الْوَرْدُ', answer: 'قمرية', prompt: 'أضف (الـ) ثم حدد نوع اللام في «الْوَرْدُ»:' },
+
+        // 127-132: سحر التاء المربوطة (مذكر -> مؤنث)
+        { id: 127, level: 6, type: 'feminine', tag: 'سحر التاء', emoji: '👧', masc: 'طِفْلٌ', fem: 'طِفْلَةٌ', options: ['ـةٌ', 'ةٌ'], answer: 'ـةٌ', prompt: 'حوّل «طِفْلٌ» إلى مؤنث باختيار التاء المربوطة المناسبة:' },
+        { id: 128, level: 6, type: 'feminine', tag: 'سحر التاء', emoji: '🐱', masc: 'قِطٌّ', fem: 'قِطَّةٌ', options: ['ـةٌ', 'ةٌ'], answer: 'ـةٌ', prompt: 'حوّل «قِطٌّ» إلى مؤنث باختيار التاء المربوطة المناسبة:' },
+        { id: 129, level: 6, type: 'feminine', tag: 'سحر التاء', emoji: '👩‍🏫', masc: 'مُعَلِّمٌ', fem: 'مُعَلِّمَةٌ', options: ['ـةٌ', 'ةٌ'], answer: 'ـةٌ', prompt: 'حوّل «مُعَلِّمٌ» إلى مؤنث باختيار التاء المربوطة المناسبة:' },
+        { id: 130, level: 6, type: 'feminine', tag: 'سحر التاء', emoji: '👩‍⚕️', masc: 'طَبِيبٌ', fem: 'طَبِيبَةٌ', options: ['ـةٌ', 'ةٌ'], answer: 'ـةٌ', prompt: 'حوّل «طَبِيبٌ» إلى مؤنث باختيار التاء المربوطة المناسبة:' },
+        { id: 131, level: 6, type: 'feminine', tag: 'سحر التاء', emoji: '😊', masc: 'سَعِيدٌ', fem: 'سَعِيدَةٌ', options: ['ـةٌ', 'ةٌ'], answer: 'ةٌ', prompt: 'الدال رافسة! حوّل «سَعِيدٌ» إلى مؤنث بالتاء المناسبة:' },
+        { id: 132, level: 6, type: 'feminine', tag: 'سحر التاء', emoji: '🎈', masc: 'كَبِيرٌ', fem: 'كَبِيرَةٌ', options: ['ـةٌ', 'ةٌ'], answer: 'ةٌ', prompt: 'الراء رافسة! حوّل «كَبِيرٌ» إلى مؤنث بالتاء المناسبة:' },
+
+        // 133-138: واحد أم كثير؟ (المفرد والجمع) — 133 & 135 use single Lam-Alif ligature tile (ـلَا / لَا)
+        { id: 133, level: 6, type: 'plural', tag: 'مفرد وجمع', emoji: '🖍️', singular: 'قَلَمٌ', word: 'أَقْلَامٌ', prompt: 'المفرد «قَلَمٌ» ← رَكِّب الجمع «أَقْلَامٌ» بقطعك:' },
+        { id: 134, level: 6, type: 'plural', tag: 'مفرد وجمع', emoji: '🏘️', singular: 'بَيْتٌ', word: 'بُيُوتٌ', prompt: 'المفرد «بَيْتٌ» ← رَكِّب الجمع «بُيُوتٌ» بقطعك:' },
+        { id: 135, level: 6, type: 'plural', tag: 'مفرد وجمع', emoji: '👦', singular: 'وَلَدٌ', word: 'أَوْلَادٌ', prompt: 'المفرد «وَلَدٌ» ← رَكِّب الجمع «أَوْلَادٌ» بقطعك:' },
+        { id: 136, level: 6, type: 'plural', tag: 'مفرد وجمع', emoji: '✨', singular: 'نَجْمٌ', word: 'نُجُومٌ', prompt: 'المفرد «نَجْمٌ» ← رَكِّب الجمع «نُجُومٌ» بقطعك:' },
+        { id: 137, level: 6, type: 'plural', tag: 'مفرد وجمع', emoji: '📚', singular: 'كِتَابٌ', word: 'كُتُبٌ', prompt: 'المفرد «كِتَابٌ» ← رَكِّب الجمع «كُتُبٌ» بقطعك:' },
+        { id: 138, level: 6, type: 'plural', tag: 'مفرد وجمع', emoji: '🦁', singular: 'أَسَدٌ', word: 'أُسُودٌ', prompt: 'المفرد «أَسَدٌ» ← رَكِّب الجمع «أُسُودٌ» بقطعك:' },
+
+        // 139-144: سباق الجملة الذهبية (ALL <= 8 LETTERS & ZERO REPEATED POSITIONAL TILES!)
+        { id: 139, level: 6, type: 'sentence', tag: 'الجملة الذهبية', emoji: '🏃', words: ['وَلَدٌ', 'نَشِيطٌ'], prompt: 'رتّب الكلمتين ثم رَكِّب الجملة بالقطع:' },
+        { id: 140, level: 6, type: 'sentence', tag: 'الجملة الذهبية', emoji: '🌕', words: ['بَدْرٌ', 'مُنِيرٌ'], prompt: 'رتّب الكلمتين ثم رَكِّب الجملة بالقطع:' },
+        { id: 141, level: 6, type: 'sentence', tag: 'الجملة الذهبية', emoji: '🐱', words: ['قِطٌّ', 'أَبْيَضُ'], prompt: 'رتّب الكلمتين ثم رَكِّب الجملة بالقطع:' },
+        { id: 142, level: 6, type: 'sentence', tag: 'الجملة الذهبية', emoji: '🏡', words: ['بَيْتٌ', 'وَاسِعٌ'], prompt: 'رتّب الكلمتين ثم رَكِّب الجملة بالقطع:' },
+        { id: 143, level: 6, type: 'sentence', tag: 'الجملة الذهبية', emoji: '🕊️', words: ['طَيْرٌ', 'حَلَّقَ'], prompt: 'رتّب الكلمتين ثم رَكِّب الجملة بالقطع:' },
+        { id: 144, level: 6, type: 'sentence', tag: 'الجملة الذهبية', emoji: '🌼', words: ['زَهْرٌ', 'جَمِيلٌ'], prompt: 'رتّب الكلمتين ثم رَكِّب الجملة بالقطع:' },
+
+        // ==================== LEVEL 7 (145 - 168): الأفعال (الماضي والمضارع والأمر) ====================
+        // 145-150: ما زمن الفعل؟ (تمييز الماضي والمضارع والأمر)
+        { id: 145, level: 7, type: 'verb-tense', tag: 'ما زمن الفعل؟', emoji: '✍️', word: 'كَتَبَ', answer: 'ماضٍ', clue: 'حدث وانتهى', prompt: 'حدث الفعل وانتهى! ما نوع الفعل «كَتَبَ»؟' },
+        { id: 146, level: 7, type: 'verb-tense', tag: 'ما زمن الفعل؟', emoji: '📖', word: 'يَقْرَأُ', answer: 'مضارع', clue: 'يحدث الآن', prompt: 'يحدث الفعل الآن! ما نوع الفعل «يَقْرَأُ»؟' },
+        { id: 147, level: 7, type: 'verb-tense', tag: 'ما زمن الفعل؟', emoji: '🪑', word: 'اِجْلِسْ', answer: 'أمر', clue: 'أسلوب طلب', prompt: 'نطلب تنفيذ الفعل! ما نوع الفعل «اِجْلِسْ»؟' },
+        { id: 148, level: 7, type: 'verb-tense', tag: 'ما زمن الفعل؟', emoji: '🥛', word: 'شَرِبَ', answer: 'ماضٍ', clue: 'حدث وانتهى', prompt: 'انتهى الطفل من الشرب! ما نوع الفعل «شَرِبَ»؟' },
+        { id: 149, level: 7, type: 'verb-tense', tag: 'ما زمن الفعل؟', emoji: '🎨', word: 'تَرْسُمُ', answer: 'مضارع', clue: 'يحدث الآن', prompt: 'البنت ترسم الآن! ما نوع الفعل «تَرْسُمُ»؟' },
+        { id: 150, level: 7, type: 'verb-tense', tag: 'ما زمن الفعل؟', emoji: '🚪', word: 'اِفْتَحْ', answer: 'أمر', clue: 'أسلوب طلب', prompt: 'نطلب فتح الباب! ما نوع الفعل «اِفْتَحْ»؟' },
+
+        // 151-156: من الماضي إلى المضارع (single-choice prefix)
+        { id: 151, level: 7, type: 'past-to-present', tag: 'ماضٍ ← مضارع', emoji: '✍️', past: 'كَتَبَ', word: 'يَكْتُبُ', missingIdx: 0, options: ['يَـ', 'أَ', 'نَـ'], answer: 'يَـ', prompt: 'حوّل «كَتَبَ» إلى مضارع للولد الآن (هُوَ ...):' },
+        { id: 152, level: 7, type: 'past-to-present', tag: 'ماضٍ ← مضارع', emoji: '🎨', past: 'رَسَمَ', word: 'تَرْسُمُ', missingIdx: 0, options: ['يَـ', 'تَـ', 'نَـ'], answer: 'تَـ', prompt: 'حوّل «رَسَمَ» إلى مضارع للبنت الآن (هِيَ ...):' },
+        { id: 153, level: 7, type: 'past-to-present', tag: 'ماضٍ ← مضارع', emoji: '📖', past: 'قَرَأَ', word: 'أَقْرَأُ', missingIdx: 0, options: ['أَ', 'يَـ', 'تَـ'], answer: 'أَ', prompt: 'حوّل «قَرَأَ» إلى مضارع لك أنت (أَنَا ...):' },
+        { id: 154, level: 7, type: 'past-to-present', tag: 'ماضٍ ← مضارع', emoji: '⚽', past: 'لَعِبَ', word: 'نَلْعَبُ', missingIdx: 0, options: ['أَ', 'نَـ', 'يَـ'], answer: 'نَـ', prompt: 'حوّل «لَعِبَ» إلى مضارع للجماعة (نَحْنُ ...):' },
+        { id: 155, level: 7, type: 'past-to-present', tag: 'ماضٍ ← مضارع', emoji: '🏊', past: 'سَبَحَ', word: 'يَسْبَحُ', missingIdx: 0, options: ['تَـ', 'يَـ', 'أَ'], answer: 'يَـ', prompt: 'حوّل «سَبَحَ» إلى مضارع للولد الآن (هُوَ ...):' },
+        { id: 156, level: 7, type: 'past-to-present', tag: 'ماضٍ ← مضارع', emoji: '🪟', past: 'فَتَحَ', word: 'تَفْتَحُ', missingIdx: 0, options: ['تَـ', 'يَـ', 'نَـ'], answer: 'تَـ', prompt: 'حوّل «فَتَحَ» إلى مضارع للبنت الآن (هِيَ ...):' },
+
+        // 157-162: بناء فعل الأمر (assemble-slots)
+        { id: 157, level: 7, type: 'verb-imperative', tag: 'بناء فعل الأمر', emoji: '✏️', past: 'كَتَبَ', word: 'اُكْتُبْ', prompt: 'من الماضي «كَتَبَ» ← رَكِّب فعل الأمر «اُكْتُبْ»:' },
+        { id: 158, level: 7, type: 'verb-imperative', tag: 'بناء فعل الأمر', emoji: '📚', past: 'قَرَأَ', word: 'اِقْرَأْ', prompt: 'من الماضي «قَرَأَ» ← رَكِّب فعل الأمر «اِقْرَأْ»:' },
+        { id: 159, level: 7, type: 'verb-imperative', tag: 'بناء فعل الأمر', emoji: '🪑', past: 'جَلَسَ', word: 'اِجْلِسْ', prompt: 'من الماضي «جَلَسَ» ← رَكِّب فعل الأمر «اِجْلِسْ»:' },
+        { id: 160, level: 7, type: 'verb-imperative', tag: 'بناء فعل الأمر', emoji: '🚪', past: 'فَتَحَ', word: 'اِفْتَحْ', prompt: 'من الماضي «فَتَحَ» ← رَكِّب فعل الأمر «اِفْتَحْ»:' },
+        { id: 161, level: 7, type: 'verb-imperative', tag: 'بناء فعل الأمر', emoji: '🥛', past: 'شَرِبَ', word: 'اِشْرَبْ', prompt: 'من الماضي «شَرِبَ» ← رَكِّب فعل الأمر «اِشْرَبْ»:' },
+        { id: 162, level: 7, type: 'verb-imperative', tag: 'بناء فعل الأمر', emoji: '🖌️', past: 'رَسَمَ', word: 'اُرْسُمْ', prompt: 'من الماضي «رَسَمَ» ← رَكِّب فعل الأمر «اُرْسُمْ»:' },
+
+        // 163-168: اختر الفعل للجملة (ALL <= 8 LETTERS & ZERO REPEATED POSITIONAL TILES!)
+        { id: 163, level: 7, type: 'verb-sentence', tag: 'اختر الفعل للجملة', emoji: '📖', badge: '⏳ أمسِ (ماضٍ)', verb: 'قَرَأَ', rest: 'وَلَدٌ', options: ['قَرَأَ', 'يَقْرَأُ', 'اِقْرَأْ'], prompt: 'أكمل الجملة بفعل ماضٍ مناسب (حدث أمسِ):' },
+        { id: 164, level: 7, type: 'verb-sentence', tag: 'اختر الفعل للجملة', emoji: '🏊', badge: '⚡ الآنَ (مضارع)', verb: 'يَسْبَحُ', rest: 'وَلَدٌ', options: ['سَبَحَ', 'يَسْبَحُ', 'اِسْبَحْ'], prompt: 'أكمل الجملة بفعل مضارع مناسب (يحدث الآنَ):' },
+        { id: 165, level: 7, type: 'verb-sentence', tag: 'اختر الفعل للجملة', emoji: '💧', badge: '👉 طلب (أمر)', verb: 'اِشْرَبْ', rest: 'مَاءً', options: ['شَرِبَ', 'يَشْرَبُ', 'اِشْرَبْ'], prompt: 'أكمل الجملة بفعل أمر مناسب للطلب:' },
+        { id: 166, level: 7, type: 'verb-sentence', tag: 'اختر الفعل للجملة', emoji: '🏅', badge: '⏳ أمسِ (ماضٍ)', verb: 'نَجَحَ', rest: 'طِفْلٌ', options: ['نَجَحَ', 'يَنْجَحُ', 'اِنْجَحْ'], prompt: 'أكمل الجملة بفعل ماضٍ مناسب (حدث أمسِ):' },
+        { id: 167, level: 7, type: 'verb-sentence', tag: 'اختر الفعل للجملة', emoji: '🎨', badge: '⚡ الآنَ (مضارع)', verb: 'تَرْسُمُ', rest: 'هِنْدٌ', options: ['رَسَمَتْ', 'تَرْسُمُ', 'اُرْسُمِي'], prompt: 'أكمل الجملة بفعل مضارع مناسب للبنت (الآنَ):' },
+        { id: 168, level: 7, type: 'verb-sentence', tag: 'اختر الفعل للجملة', emoji: '🪑', badge: '👉 طلب (أمر)', verb: 'اِجْلِسْ', rest: 'هُنَا', options: ['جَلَسَ', 'يَجْلِسُ', 'اِجْلِسْ'], prompt: 'أكمل الجملة بفعل أمر مناسب للطلب:' }
+      ];
+
+      /* ==========================================================
+         5. SMALL UI RENDER HELPERS
+         ========================================================== */
+      const TOTAL_PAGES = 52;
+      const TOTAL_CHALLENGES = CHALLENGES.length;
+      const solvedSet = new Set();
+      let toastTimeout = null;
+
+      function showToast(msg, icon = '✨') {
+        const box = document.getElementById('toastBox');
+        const msgEl = document.getElementById('toastMsg');
+        const iconEl = document.getElementById('toastIcon');
+        if (!box || !msgEl || !iconEl) return;
+
+        msgEl.textContent = msg;
+        iconEl.textContent = icon;
+        box.classList.remove('opacity-0', 'translate-y-3');
+        box.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          box.classList.remove('opacity-100', 'translate-y-0');
+          box.classList.add('opacity-0', 'translate-y-3');
+        }, 2200);
+      }
+
+      function renderPosGuide(joinR, joinL) {
+        return `
+          <div class="pos-guide">
+            ${joinR ? '<span class="arm-r"></span>' : ''}
+            <span class="dot"></span>
+            ${joinL ? '<span class="arm-l"></span>' : ''}
+          </div>
+        `;
+      }
+
+      function renderTileHTML(text, sizeClass = '', extraClass = '') {
+        return `<span class="letter-tile ${sizeClass} ${extraClass}">${text}</span>`;
+      }
+
+      function renderSlotHTML(solutionText, placeholder = '؟', sizeClass = 'slot-sm', tileSizeClass = 'tile-sm', slotIdx = 0) {
+        return `
+          <div class="tile-slot ${sizeClass}" data-slot-idx="${slotIdx}" data-expected="${solutionText}">
+            <div class="slot-dash-box">${placeholder}</div>
+            <span class="letter-tile ${tileSizeClass} slot-solution-tile">${solutionText}</span>
+            <span class="letter-tile ${tileSizeClass} slot-user-tile" title="اضغط للإزالة"></span>
+          </div>
+        `;
+      }
+
+      function renderStarSVG(size = 22) {
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 28 28" aria-hidden="true">
+            <path d="M14 2.5L17.4 9.5L25 10.6L19.5 16L20.8 23.5L14 19.9L7.2 23.5L8.5 16L3 10.6L10.6 9.5L14 2.5Z"
+              fill="#FFFDF7" stroke="#E0B24C" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+        `;
+      }
+
+      function renderPageFooter(pageNum, subtitle) {
+        return `
+          <footer class="flex items-center justify-between text-[11px] font-bold text-[#7C829E] pt-1.5 border-t border-dashed border-[#E5E2EF] px-1">
+            <span>مغامرة الحروف • ${subtitle}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FA] text-[#2B2D42] font-bold">صفحة ${pageNum} من ${TOTAL_PAGES}</span>
+          </footer>
+        `;
+      }
+
+      /* ==========================================================
+         6. RENDER SPECIAL PAGES: COVER, MAP, LEVEL POSTER, CERT
+         ========================================================== */
+      function renderCoverPage() {
+        return `
+          <section class="book-page cover-page" data-section="intro" data-page-num="1" aria-label="غلاف الكتاب">
+            <div class="page-inner py-1.5 px-3 justify-between">
+              <!-- Top Clouds & Badge -->
+              <div class="flex flex-col items-center gap-2.5 pt-1">
+                <div class="w-full flex items-center justify-between px-2">
+                  <svg width="56" height="30" viewBox="0 0 68 38" fill="none"><path d="M16 32H52C58.5 32 63 27.8 63 22.5C63 17.6 59.1 13.7 54 13.2C52.1 7.3 46.5 3 39.8 3C32.4 3 26.3 8.4 25.2 15.3C24 14.9 22.7 14.6 21.3 14.6C15.1 14.6 10 19.3 10 25C10 28.9 12.7 32 16 32Z" fill="#A2D2FF" opacity="0.6"/></svg>
+                  <div class="flex flex-wrap items-center justify-center gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-[#FFE599] border-2 border-[#E5C158] text-xs font-extrabold text-[#2B2D42]">
+                      ⭐ 168 تحدياً ممتعاً
+                    </span>
+                    <span class="px-3.5 py-1 rounded-full bg-[#B7E4C7] border-2 border-[#84C79E] text-xs font-extrabold text-[#2B2D42]">
+                      🎯 7 مستويات متدرجة
+                    </span>
+                  </div>
+                  <svg width="56" height="30" viewBox="0 0 68 38" fill="none"><path d="M16 32H52C58.5 32 63 27.8 63 22.5C63 17.6 59.1 13.7 54 13.2C52.1 7.3 46.5 3 39.8 3C32.4 3 26.3 8.4 25.2 15.3C24 14.9 22.7 14.6 21.3 14.6C15.1 14.6 10 19.3 10 25C10 28.9 12.7 32 16 32Z" fill="#FFAFCC" opacity="0.6"/></svg>
+                </div>
+
+                <!-- Floating Pastel 3D Arabic Tiles -->
+                <div class="tile-group flex flex-wrap items-center justify-center gap-3 py-1.5">
+                  <span class="letter-tile tile-lg -rotate-6">أَ</span>
+                  <span class="letter-tile tile-lg rotate-3 translate-y-1">بـ</span>
+                  <span class="letter-tile tile-lg -rotate-3 -translate-y-1">ـتـ</span>
+                  <span class="letter-tile tile-lg rotate-6">ـج</span>
+                  <span class="letter-tile tile-lg -rotate-6 translate-y-1">قـ</span>
+                  <span class="letter-tile tile-lg rotate-3 -translate-y-1">ـمـ</span>
+                  <span class="letter-tile tile-lg -rotate-3">ـر</span>
+                </div>
+              </div>
+
+              <!-- Title & Subtitle -->
+              <div class="text-center flex flex-col items-center gap-2.5">
+                <h1 class="cover-title">مُغَامَرَةُ الْحُرُوفِ</h1>
+                <div class="bg-[#CDB4DB]/40 border-2 border-[#CDB4DB] px-5 py-1.5 rounded-2xl">
+                  <p class="font-display font-bold text-base sm:text-lg text-[#2B2D42]">
+                    كتاب التحديات التفاعلي المرافق للعبة الحروف المجسمة
+                  </p>
+                </div>
+              </div>
+
+              <!-- Adorable Pastel Rainbow & Smiling Book SVG Illustration -->
+              <div class="flex flex-col items-center justify-center">
+                <svg class="w-full max-w-[330px] h-auto" viewBox="0 0 420 250" fill="none" role="img" aria-label="رسوم كرتونية للكتاب والقلم مع قوس قزح باستيل">
+                  <ellipse cx="210" cy="142" rx="176" ry="96" fill="#FFF5DF" opacity="0.72"/>
+                  <path d="M58 186 A152 152 0 0 1 362 186" stroke="#FF8FA3" stroke-width="15" stroke-linecap="round" opacity="0.78"/>
+                  <path d="M74 186 A136 136 0 0 1 346 186" stroke="#FFE599" stroke-width="15" stroke-linecap="round" opacity="0.9"/>
+                  <path d="M90 186 A120 120 0 0 1 330 186" stroke="#B7E4C7" stroke-width="15" stroke-linecap="round" opacity="0.88"/>
+                  <path d="M106 186 A104 104 0 0 1 314 186" stroke="#A2D2FF" stroke-width="15" stroke-linecap="round" opacity="0.86"/>
+                  <path d="M122 186 A88 88 0 0 1 298 186" stroke="#CDB4DB" stroke-width="14" stroke-linecap="round" opacity="0.84"/>
+
+                  <!-- Clouds -->
+                  <g fill="#FFFFFF" stroke="#E4E8F5" stroke-width="2.5">
+                    <path d="M35 198 C25 198 18 191 18 182 C18 174 24 168 32 167 C35 157 45 151 56 152 C67 153 75 161 76 171 C83 172 88 178 88 185 C88 192 82 198 74 198 Z"/>
+                    <path d="M342 198 C332 198 325 191 325 182 C325 174 331 168 339 167 C342 157 352 151 363 152 C374 153 382 161 383 171 C390 172 395 178 395 185 C395 192 389 198 381 198 Z"/>
+                  </g>
+
+                  <!-- Sparkles -->
+                  <path d="M52 72 L56 82 L66 86 L56 90 L52 100 L48 90 L38 86 L48 82 Z" fill="#FFE599" stroke="#E5C158" stroke-width="2"/>
+                  <path d="M368 68 L372 78 L382 82 L372 86 L368 96 L364 86 L354 82 L364 78 Z" fill="#FFAFCC" stroke="#E087A8" stroke-width="2"/>
+
+                  <!-- Open Book Mascot -->
+                  <g transform="translate(112, 98)">
+                    <ellipse cx="90" cy="124" rx="80" ry="11" fill="#2B2D42" opacity="0.09"/>
+                    <rect x="6" y="24" width="168" height="94" rx="18" fill="#A2D2FF" stroke="#5A9AD9" stroke-width="3.5"/>
+                    <path d="M16 18 C42 12 72 15 90 28 L90 110 C70 100 42 98 16 104 Z" fill="#FFFDF7" stroke="#5A9AD9" stroke-width="3"/>
+                    <path d="M164 18 C138 12 108 15 90 28 L90 110 C110 100 138 98 164 104 Z" fill="#FFFDF7" stroke="#5A9AD9" stroke-width="3"/>
+                    <rect x="28" y="34" width="44" height="7" rx="3.5" fill="#FFAFCC"/>
+                    <rect x="28" y="48" width="32" height="7" rx="3.5" fill="#B7E4C7"/>
+                    <rect x="108" y="34" width="44" height="7" rx="3.5" fill="#FFE599"/>
+                    <rect x="116" y="48" width="36" height="7" rx="3.5" fill="#CDB4DB"/>
+                    <circle cx="67" cy="74" r="7" fill="#2B2D42"/>
+                    <circle cx="64.5" cy="71.5" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="113" cy="74" r="7" fill="#2B2D42"/>
+                    <circle cx="110.5" cy="71.5" r="2.2" fill="#FFFFFF"/>
+                    <ellipse cx="53" cy="83" rx="8.5" ry="5" fill="#FF8FA3" opacity="0.65"/>
+                    <ellipse cx="127" cy="83" rx="8.5" ry="5" fill="#FF8FA3" opacity="0.65"/>
+                    <path d="M78 81 Q90 96 102 81 Z" fill="#FF8FA3" stroke="#2B2D42" stroke-width="2.5" stroke-linejoin="round"/>
+                  </g>
+
+                  <!-- Smiling Pencil Mascot -->
+                  <g transform="translate(274, 80) rotate(12)">
+                    <rect x="12" y="0" width="38" height="20" rx="9" fill="#FFAFCC" stroke="#2B2D42" stroke-width="3"/>
+                    <rect x="12" y="16" width="38" height="11" rx="3" fill="#E2E8F0" stroke="#2B2D42" stroke-width="3"/>
+                    <rect x="12" y="27" width="38" height="80" fill="#FFE599" stroke="#2B2D42" stroke-width="3"/>
+                    <polygon points="12,107 50,107 31,138" fill="#FDE4C8" stroke="#2B2D42" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="24,126 38,126 31,138" fill="#2B2D42"/>
+                    <circle cx="23" cy="60" r="4.2" fill="#2B2D42"/>
+                    <circle cx="39" cy="60" r="4.2" fill="#2B2D42"/>
+                    <path d="M25 69 Q31 76 37 69" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- 7 Level Color Badges (Balanced centered flex-wrap: 4 + 3) -->
+              <div class="flex flex-wrap items-center justify-center gap-1.5 text-center">
+                ${LEVELS.map((lv) => `
+                  <div class="w-[23.5%] min-w-[140px] rounded-2xl px-2 py-1.5 flex items-center gap-1.5 border-2 text-right" style="background:${lv.softBg}; border-color:${lv.color};">
+                    <span class="w-6 h-6 shrink-0 rounded-full font-bold text-[11px] flex items-center justify-center border-b-2" style="background:${lv.color}; border-color:${lv.edge};">${lv.id}</span>
+                    <div class="min-w-0 leading-tight">
+                      <div class="font-bold text-[10.5px] text-[#2B2D42] truncate">${lv.title}</div>
+                      <div class="text-[9.5px] font-semibold text-[#5C617E]">تحدي ${lv.range}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Child Nameplate Box -->
+              <div class="bg-white border-[2.5px] border-dashed border-[#A2D2FF] rounded-2xl px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                <div class="font-bold text-base text-[#2B2D42] flex items-center gap-2">
+                  <span>👑</span>
+                  <span>اسم البطل / البطلة:</span>
+                  <span class="inline-block border-b-2 border-dotted border-[#8C95B4] min-w-[200px]">&nbsp;</span>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#FFF4F8] text-[#C95880] border border-[#FFAFCC]">
+                  صفحة 1 من ${TOTAL_PAGES}
+                </span>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderMapPage() {
+        return `
+          <section class="book-page" data-section="intro" data-page-num="2" aria-label="خريطة المغامرة ودليل الاستخدام">
+            <div class="page-inner justify-between">
+              <!-- Top Banner -->
+              <div class="flex items-center justify-between pb-1.5 border-b-[3px] border-dashed border-[#A2D2FF]">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-4 py-1 rounded-2xl bg-[#A2D2FF] border-b-4 border-[#72B0ED] font-bold text-base text-[#2B2D42]">
+                    🗺️ خريطة المغامرة ودليل الاستخدام
+                  </span>
+                </div>
+                <span class="px-3 py-1 rounded-xl bg-[#FFE599] border border-[#E5C158] font-bold text-xs">
+                  168 تحدياً في 7 مراحل
+                </span>
+              </div>
+
+              <!-- Visual Winding Roadmap of 7 Levels (Compact 2-column grid + Level 7 spanning 2 columns) -->
+              <div class="bg-white rounded-3xl border-2 border-[#EFEBF7] p-3 shadow-sm flex flex-col gap-2">
+                <div class="text-center font-bold text-xs text-[#5C617E]">
+                  ابدأ من المستوى 1 وتقدم خطوة بخطوة حتى تحصل على شهادة البطل الذهبية!
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  ${LEVELS.map((lv) => `
+                    <div class="${lv.id === 7 ? 'sm:col-span-2' : ''} rounded-2xl px-3 py-1.5 flex items-center justify-between gap-2 border-2" style="background:${lv.softBg}; border-color:${lv.color};">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-8 h-8 shrink-0 rounded-xl flex items-center justify-center text-base border-b-[3px]" style="background:${lv.color}; border-color:${lv.edge};">
+                          ${lv.icon}
+                        </span>
+                        <div class="min-w-0 leading-tight">
+                          <div class="font-bold text-xs text-[#2B2D42] truncate">
+                            المستوى ${lv.id}: ${lv.title}
+                          </div>
+                          <div class="text-[10.5px] font-medium text-[#5C617E] truncate">${lv.subtitle}</div>
+                        </div>
+                      </div>
+                      <span class="shrink-0 px-2 py-0.5 rounded-xl bg-white font-bold text-[10.5px] border" style="border-color:${lv.color}; color:#2B2D42;">
+                        ${lv.range}
+                      </span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Spotlight Box: قاعدة الحروف الرافسة الستة -->
+              <div class="rounded-3xl bg-gradient-to-l from-[#FFF2F5] via-[#FFFDF7] to-[#FFF5E8] border-[3px] border-[#FF8FA3] p-3 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="px-3 py-1 rounded-xl bg-[#FF8FA3] border-b-[3px] border-[#DF667D] font-bold text-xs text-[#2B2D42]">
+                    ⚡ قاعدة الحروف الرافسة الستة (6 حروف مهمة جداً)
+                  </span>
+                  <span class="text-xs font-bold text-[#B33952]">
+                    «تُمسك ما قبلها.. ولا تُمسك ما بعدها أبداً!» ✋
+                  </span>
+                </div>
+                <div class="tile-group flex flex-wrap items-center justify-around gap-2 py-0.5">
+                  <span class="letter-tile tile-coral">أ</span>
+                  <span class="letter-tile tile-coral">د</span>
+                  <span class="letter-tile tile-coral">ذ</span>
+                  <span class="letter-tile tile-coral">ر</span>
+                  <span class="letter-tile tile-coral">ز</span>
+                  <span class="letter-tile tile-coral">و</span>
+                </div>
+                <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-[11px] font-bold text-[#5C617E]">
+                  <span class="bg-white px-2.5 py-0.5 rounded-xl border border-[#FFD1DC]">مثال: أَسَد ← أَ + سَـ + ـد</span>
+                  <span class="bg-white px-2.5 py-0.5 rounded-xl border border-[#FFD1DC]">مثال: وَرْد ← وَ + رْ + د</span>
+                  <span class="bg-white px-2.5 py-0.5 rounded-xl border border-[#FFD1DC]">مثال: كِتَاب ← كِـ + ـتَـ + ـا + ب</span>
+                </div>
+              </div>
+
+              <!-- 3-Step Guide to Play with Physical Tiles -->
+              <div class="grid grid-cols-3 gap-2">
+                <div class="rounded-2xl bg-[#FFF9EB] border-2 border-[#FFE599] p-2.5 text-center flex flex-col items-center gap-1">
+                  <span class="w-8 h-8 rounded-full bg-[#FFE599] border-b-2 border-[#E5C158] font-bold text-sm flex items-center justify-center">1</span>
+                  <div class="font-bold text-xs text-[#2B2D42]">اقرأ التحدي 👀</div>
+                  <p class="text-[10.5px] font-medium text-[#5C617E] leading-snug">انظر إلى الصورة واقرأ السؤال والموضع المطلوب لكل حرف.</p>
+                </div>
+                <div class="rounded-2xl bg-[#EEF7FF] border-2 border-[#A2D2FF] p-2.5 text-center flex flex-col items-center gap-1">
+                  <span class="w-8 h-8 rounded-full bg-[#A2D2FF] border-b-2 border-[#72B0ED] font-bold text-sm flex items-center justify-center">2</span>
+                  <div class="font-bold text-xs text-[#2B2D42]">اختر القطع المجسمة 🧩</div>
+                  <p class="text-[10.5px] font-medium text-[#5C617E] leading-snug">ابحث في صندوق لعبتك عن قطعة الحرف بالموضع الصحيح (أول، وسط، آخر، منفصل).</p>
+                </div>
+                <div class="rounded-2xl bg-[#EFFBF3] border-2 border-[#B7E4C7] p-2.5 text-center flex flex-col items-center gap-1">
+                  <span class="w-8 h-8 rounded-full bg-[#B7E4C7] border-b-2 border-[#84C79E] font-bold text-sm flex items-center justify-center">3</span>
+                  <div class="font-bold text-xs text-[#2B2D42]">ركّب ولوّن النجمة ⭐</div>
+                  <p class="text-[10.5px] font-medium text-[#5C617E] leading-snug">ضع القطع فوق المربعات المنقطة ولوّن نجمة التحدي بعد كل إنجاز!</p>
+                </div>
+              </div>
+
+              ${renderPageFooter(2, 'خريطة المغامرة ودليل الاستخدام')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderLevelPosterPage(lv, pageNum) {
+        const sampleWords = {
+          1: ['بـ', 'ـبـ', 'ـب', 'ب'],
+          2: ['بَ', 'بُ', 'بِ', 'بَا', 'لَا', 'بً'],
+          3: ['أَ', 'بُـ', 'تِـ', 'ـا', 'ـو', 'ـيـ'],
+          4: ['قَـ', 'ـمَـ', 'ـر', 'بَـ', 'ـطَّـ', 'ـةٌ'],
+          5: ['هُـ', 'ـوَ', 'هِـ', 'ـيَ', 'هَـ', 'ـذَ', 'ا'],
+          6: ['ا', 'لْـ', 'ـقَـ', 'ـمَـ', 'ـرُ'],
+          7: ['كَـ', 'ـتَـ', 'ـبَ', 'يَـ', 'اِ']
+        }[lv.id];
+
+        return `
+          <section class="book-page poster-page" style="--level-color:${lv.color};" data-section="level-${lv.id}" data-page-num="${pageNum}" aria-label="بداية المستوى ${lv.id}">
+            <div class="page-inner justify-between py-4 px-4">
+              <!-- Top Ribbon -->
+              <div class="flex items-center justify-between">
+                <span class="px-4 py-1.5 rounded-full font-bold text-sm border-2" style="background:${lv.color}; border-color:${lv.edge};">
+                  المرحلة ${lv.id} من 7
+                </span>
+                <span class="px-4 py-1.5 rounded-full bg-white font-bold text-sm border-2" style="border-color:${lv.color};">
+                  24 تحدياً (${lv.range})
+                </span>
+              </div>
+
+              <!-- Central Hero Milestone Badge -->
+              <div class="flex flex-col items-center text-center gap-4 my-2">
+                <div class="w-32 h-32 rounded-[36px] flex items-center justify-center text-6xl shadow-md border-b-[8px]"
+                  style="background:${lv.color}; border-color:${lv.edge};">
+                  ${lv.icon}
+                </div>
+
+                <div>
+                  <div class="text-sm font-bold tracking-wide mb-1" style="color:${lv.edge};">
+                    أهلاً بك يا بطل في
+                  </div>
+                  <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#2B2D42] mb-2">
+                    المستوى ${lv.id}: ${lv.title}
+                  </h2>
+                  <p class="text-base sm:text-lg font-semibold text-[#5C617E] max-w-xl mx-auto">
+                    ${lv.subtitle}
+                  </p>
+                </div>
+
+                <!-- Sample 3D Pastel Tiles -->
+                <div class="tile-group flex flex-wrap items-center justify-center gap-3 py-2">
+                  ${sampleWords.map((t) => `<span class="letter-tile tile-lg">${t}</span>`).join('')}
+                </div>
+              </div>
+
+              <!-- Learning Goals Card -->
+              <div class="bg-white rounded-3xl border-2 p-5 shadow-sm" style="border-color:${lv.color};">
+                <div class="font-bold text-base text-[#2B2D42] mb-3 flex items-center gap-2">
+                  <span>🎯</span>
+                  <span>ماذا سنتعلم ونتقن في المستوى ${lv.id}؟</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${lv.goals.map((g, i) => `
+                    <div class="rounded-2xl p-3 flex items-start gap-2.5 border" style="background:${lv.softBg}; border-color:${lv.border};">
+                      <span class="w-6 h-6 shrink-0 rounded-full font-bold text-xs flex items-center justify-center text-[#2B2D42]" style="background:${lv.color};">${i + 1}</span>
+                      <span class="text-xs sm:text-sm font-semibold text-[#2B2D42] leading-relaxed">${g}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Readiness Checklist Strip -->
+              <div class="rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-2 border-dashed" style="background:${lv.softBg}; border-color:${lv.edge};">
+                <span class="font-bold text-sm text-[#2B2D42]">🚀 جهّز قطع الحروف الملونة وانطلق نحو التحدي ${lv.range.split(' - ')[0]}!</span>
+                <span class="text-xs font-bold bg-white px-3 py-1 rounded-full border" style="border-color:${lv.color};">
+                  24 نجمة تنتظر التلوين ⭐
+                </span>
+              </div>
+
+              ${renderPageFooter(pageNum, `افتتاحية المستوى ${lv.id} — ${lv.title}`)}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderCertificatePage() {
+        return `
+          <section class="book-page certificate-page" data-section="certificate" data-page-num="${TOTAL_PAGES}" aria-label="شهادة التخرج الذهبية">
+            <div class="page-inner justify-between py-4 px-5 text-center">
+              <!-- Top Decorative Stars & Ribbon -->
+              <div class="flex flex-col items-center gap-2.5">
+                <div class="flex items-center justify-center gap-3 text-2xl">
+                  <span>✨</span><span>🌟</span><span>🏆</span><span>🌟</span><span>✨</span>
+                </div>
+                <span class="px-6 py-1.5 rounded-full bg-[#FFE599] border-2 border-[#E5C158] font-bold text-sm text-[#2B2D42]">
+                  تقديراً لإتمام 168 تحدياً عبر 7 مستويات بنجاح
+                </span>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl text-[#2B2D42] mt-1" style="text-shadow: 0 3px 0 #FFE599;">
+                  شَهَادَةُ بَطَلِ اللُّغَةِ الْعَرَبِيَّةِ
+                </h2>
+                <p class="text-base font-semibold text-[#5C617E]">
+                  تُمنح هذه الشهادة الذهبية بكل فخر واعتزاز إلى البطل المبدع / البطلة المبدعة:
+                </p>
+              </div>
+
+              <!-- Recipient Name Box -->
+              <div class="my-1 mx-auto w-full max-w-lg bg-white rounded-3xl border-[3px] border-dashed border-[#FFAFCC] px-6 py-5 shadow-sm">
+                <div class="border-b-[3px] border-dotted border-[#CDB4DB] h-9 w-full"></div>
+                <p class="mt-2.5 text-sm font-semibold text-[#5C617E]">
+                  لإتقانه مواضع الحروف وأصواتها وحركاتها والمدود وتركيب الكلمات والضمائر والقواعد والأفعال وبناء الجمل العربية!
+                </p>
+              </div>
+
+              <!-- Trophy + 7 Completed Level Badges (Balanced centered flex-wrap) -->
+              <div class="flex flex-col items-center gap-3">
+                <svg width="90" height="90" viewBox="0 0 110 110" fill="none" role="img" aria-label="كأس التفوق الذهبي">
+                  <circle cx="55" cy="55" r="50" fill="#FFF4D1" stroke="#FFE599" stroke-width="3"/>
+                  <path d="M32 34 C16 34 16 58 34 58" stroke="#E5C158" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M78 34 C94 34 94 58 76 58" stroke="#E5C158" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M30 24 H80 V48 C80 64 69 75 55 75 C41 75 30 64 30 48 Z" fill="#FFE599" stroke="#D9A726" stroke-width="3.5"/>
+                  <rect x="49" y="74" width="12" height="14" fill="#E5C158"/>
+                  <rect x="35" y="86" width="40" height="11" rx="5" fill="#CDB4DB" stroke="#A686BA" stroke-width="2.5"/>
+                  <path d="M55 34 L58.6 41.8 L67.2 42.8 L60.8 48.6 L62.4 57 L55 52.8 L47.6 57 L49.2 48.6 L42.8 42.8 L51.4 41.8 Z" fill="#FFFDF7" stroke="#DF667D" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+
+                <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+                  ${LEVELS.map((lv) => `
+                    <div class="w-[23%] min-w-[130px] rounded-2xl p-2 border-2 flex items-center justify-center gap-1.5 bg-white" style="border-color:${lv.color};">
+                      <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-sm border-b-2" style="background:${lv.color}; border-color:${lv.edge};">${lv.icon}</span>
+                      <div class="text-right leading-tight">
+                        <div class="font-bold text-[10.5px] text-[#2B2D42]">المستوى ${lv.id}</div>
+                        <div class="text-[9.5px] font-bold text-[#3AA870]">مكتمل ✓</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Date & Parent/Teacher Signature -->
+              <div class="grid grid-cols-2 gap-6 pt-2 px-4">
+                <div class="bg-white/90 rounded-2xl border-2 border-[#A2D2FF] p-3 text-center">
+                  <div class="text-xs font-bold text-[#5C617E] mb-4">📅 تاريخ الإنجاز</div>
+                  <div class="border-b-2 border-dotted border-[#8C95B4] w-4/5 mx-auto"></div>
+                </div>
+                <div class="bg-white/90 rounded-2xl border-2 border-[#B7E4C7] p-3 text-center">
+                  <div class="text-xs font-bold text-[#5C617E] mb-4">✍️ توقيع الوالدين / المعلم</div>
+                  <div class="border-b-2 border-dotted border-[#8C95B4] w-4/5 mx-auto"></div>
+                </div>
+              </div>
+
+              ${renderPageFooter(TOTAL_PAGES, 'شهادة التخرج الذهبية — إتمام 168 تحدياً')}
+            </div>
+          </section>
+        `;
+      }
+
+      /* ==========================================================
+         7. INDIVIDUAL CHALLENGE CARD RENDERERS (ALL TYPES)
+         ========================================================== */
+      function renderCardHeader(ch, lv, extraBadge = '') {
+        return `
+          <div class="flex items-center justify-between gap-1.5 pb-1.5 border-b border-dashed" style="border-color:${lv.border};">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="px-2 py-0.5 rounded-lg font-bold text-xs text-[#2B2D42] shrink-0 border-b-2" style="background:${lv.color}; border-color:${lv.edge};">
+                تحدي ${ch.id}
+              </span>
+              <span class="text-[11px] font-bold text-[#5C617E] truncate">${ch.tag}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${extraBadge}
+              <button type="button" class="card-star-btn" data-card-star="${ch.id}" title="نجمة الإنجاز">
+                ${renderStarSVG(21)}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderChallengeCard(ch, lv) {
+        // 1. LEVEL 1: FAMILY OF THE LETTER (1-8)
+        if (ch.type === 'family') {
+          const forms = getLetterFourForms(ch.letter);
+          const scrambledForms = scrambleItems(forms, ch.id + 11);
+          const houseColors = ['#FFAFCC', '#A2D2FF', '#B7E4C7', '#CDB4DB'];
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="assemble-slots">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF4F8] border border-[#FFAFCC]">حرف (${ch.letter})</span>`)}
+
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+                <div class="shrink-0 flex items-center gap-1 bg-[#FFF9EB] px-2 py-0.5 rounded-xl border border-[#FFE599]">
+                  <span class="text-xl">${ch.emoji}</span>
+                  <span class="font-arabic font-bold text-xs text-[#2B2D42]">${ch.example}</span>
+                </div>
+              </div>
+
+              <!-- 4 Labeled Mini Houses -->
+              <div class="tile-group grid grid-cols-4 gap-1.5 my-0.5">
+                ${forms.map((f, idx) => `
+                  <div class="rounded-xl p-1.5 flex flex-col items-center gap-1 border-2 bg-[#FFFDFB]" style="border-color:${houseColors[idx]};">
+                    <span class="text-[10px] font-extrabold text-[#5C617E]">${f.label}</span>
+                    ${renderSlotHTML(f.text, String(idx + 1), 'slot-xs', 'tile-xs', idx)}
+                    ${renderPosGuide(f.joinR, f.joinL)}
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Scrambled Reference Tiles Tray -->
+              <div class="flex items-center justify-between gap-1.5 bg-[#FAF8FD] rounded-xl px-2.5 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10px] font-bold text-[#5C617E] shrink-0">القطع:</span>
+                <div class="tile-group flex items-center gap-1.5 flex-wrap justify-center">
+                  ${scrambledForms.map((f, idx) => `
+                    <button type="button" class="letter-tile tile-xs option-btn assemble-choice" data-tile-val="${f.text}" data-btn-idx="${idx}">
+                      ${f.text}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" class="no-print reset-card-btn text-[11px] font-bold px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[#5C617E]" title="إعادة الترتيب">↺</button>
+              </div>
+            </article>
+          `;
+        }
+
+        // 2. LEVEL 2: VOWEL TRAIN (25-30: فتحة، ضمة، كسرة، سكون)
+        if (ch.type === 'vowel-train') {
+          const labels = ['فتحة َ', 'ضمة ُ', 'كسرة ِ', 'سكون ْ'];
+          const boxColors = ['#FFAFCC', '#A2D2FF', '#B7E4C7', '#CDB4DB'];
+          const scrambled = scrambleItems(ch.items, ch.id * 5 + 3);
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="assemble-slots">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF0] text-[#8E6A14] border border-[#E5C158]">${ch.note}</span>`)}
+
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 shrink-0 rounded-2xl flex items-center justify-center text-2xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+              </div>
+
+              <div class="tile-group grid grid-cols-4 gap-1.5 my-0.5">
+                ${ch.items.map((item, idx) => `
+                  <div class="rounded-xl p-1.5 flex flex-col items-center gap-1 border-2 bg-[#FFFDFB]" style="border-color:${boxColors[idx]};">
+                    <span class="text-[10px] font-extrabold text-[#5C617E]">${labels[idx]}</span>
+                    ${renderSlotHTML(item, String(idx + 1), 'slot-xs', 'tile-xs', idx)}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center justify-between gap-1.5 bg-[#FAF8FD] rounded-xl px-2.5 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10px] font-bold text-[#5C617E] shrink-0">القطع:</span>
+                <div class="tile-group flex items-center gap-1.5 flex-wrap justify-center">
+                  ${scrambled.map((item, idx) => `
+                    <button type="button" class="letter-tile tile-xs option-btn assemble-choice" data-tile-val="${item}" data-btn-idx="${idx}">
+                      ${item}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" class="no-print reset-card-btn text-[11px] font-bold px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[#5C617E]" title="إعادة الترتيب">↺</button>
+              </div>
+            </article>
+          `;
+        }
+
+        // 3. LEVEL 2: SHORT TO LONG MADD (31-36: بَ ← بَا / بُ ← بُو / بِ ← بِي)
+        if (ch.type === 'short-to-long') {
+          const maddLabels = ['مد بالألف', 'مد بالواو', 'مد بالياء'];
+          const colColors = ['#FFAFCC', '#A2D2FF', '#B7E4C7'];
+          const scrambled = scrambleItems(ch.longs, ch.id * 7 + 2);
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="assemble-slots">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF0] text-[#8E6A14] border border-[#E5C158]">${ch.note}</span>`)}
+
+              <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+
+              <div class="tile-group grid grid-cols-3 gap-1.5">
+                ${ch.shorts.map((sh, idx) => `
+                  <div class="rounded-xl p-1 flex flex-col items-center gap-0.5 border-2 bg-[#FFFDFB]" style="border-color:${colColors[idx]};">
+                    <span class="text-[9.5px] font-extrabold text-[#5C617E]">${maddLabels[idx]}</span>
+                    ${renderTileHTML(sh, 'tile-xxs')}
+                    <span class="text-[10px] font-extrabold text-[#8C95B4] leading-none">↓</span>
+                    ${renderSlotHTML(ch.longs[idx], '؟', 'slot-xs', 'tile-xs', idx)}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center justify-between gap-1.5 bg-[#FAF8FD] rounded-xl px-2.5 py-1 border border-[#ECE7F5]">
+                <span class="text-[10px] font-bold text-[#5C617E] shrink-0">المدود:</span>
+                <div class="tile-group flex items-center gap-2 flex-wrap justify-center">
+                  ${scrambled.map((lg, idx) => `
+                    <button type="button" class="letter-tile tile-xs option-btn assemble-choice" data-tile-val="${lg}" data-btn-idx="${idx}">
+                      ${lg}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" class="no-print reset-card-btn text-[11px] font-bold px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[#5C617E]" title="إعادة الترتيب">↺</button>
+              </div>
+            </article>
+          `;
+        }
+
+        // 4. LEVEL 2: TANWEEN BELL (37-42: بً بٌ بٍ)
+        if (ch.type === 'tanween-bell') {
+          const labels = ['تنوين فتح ً', 'تنوين ضم ٌ', 'تنوين كسر ٍ'];
+          const boxColors = ['#FFAFCC', '#FFE599', '#A2D2FF'];
+          const scrambled = scrambleItems(ch.items, ch.id * 3 + 5);
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="assemble-slots">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF0] text-[#8E6A14] border border-[#E5C158]">${ch.note}</span>`)}
+
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 shrink-0 rounded-2xl flex items-center justify-center text-2xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+              </div>
+
+              <div class="tile-group grid grid-cols-3 gap-2 my-0.5">
+                ${ch.items.map((item, idx) => `
+                  <div class="rounded-xl p-1.5 flex flex-col items-center gap-1 border-2 bg-[#FFFDFB]" style="border-color:${boxColors[idx]};">
+                    <span class="text-[10px] font-extrabold text-[#5C617E]">${labels[idx]}</span>
+                    ${renderSlotHTML(item, String(idx + 1), 'slot-sm', 'tile-sm', idx)}
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center justify-between gap-1.5 bg-[#FAF8FD] rounded-xl px-2.5 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10px] font-bold text-[#5C617E] shrink-0">القطع:</span>
+                <div class="tile-group flex items-center gap-2 flex-wrap justify-center">
+                  ${scrambled.map((item, idx) => `
+                    <button type="button" class="letter-tile tile-sm option-btn assemble-choice" data-tile-val="${item}" data-btn-idx="${idx}">
+                      ${item}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" class="no-print reset-card-btn text-[11px] font-bold px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[#5C617E]" title="إعادة الترتيب">↺</button>
+              </div>
+            </article>
+          `;
+        }
+
+        // 5. LEVEL 2: TEN SOUNDS BOARD (43-48: 3 compact rows, 3 missing slots)
+        if (ch.type === 'ten-sounds') {
+          const rowLabels = ['حركات', 'مدود', 'تنوين'];
+          const scrambled = scrambleItems(ch.missing, ch.id * 9 + 1);
+          let slotCounter = 0;
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="assemble-slots">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFDF0] text-[#8E6A14] border border-[#E5C158]">${ch.note}</span>`)}
+
+              <p class="text-[11px] font-bold text-[#2B2D42] leading-tight">${ch.prompt}</p>
+
+              <!-- Compact 3-Row Sound Board -->
+              <div class="flex flex-col gap-1 bg-[#FCFBFD] rounded-xl p-1.5 border border-[#EFEBF7]">
+                ${ch.rows.map((row, rIdx) => `
+                  <div class="tile-group flex items-center justify-between gap-1.5">
+                    <span class="text-[9.5px] font-extrabold text-[#5C617E] w-10 shrink-0">${rowLabels[rIdx]}:</span>
+                    <div class="flex items-center justify-center gap-1.5 flex-1">
+                      ${row.map((sound) => {
+                        if (ch.missing.includes(sound)) {
+                          const sIdx = slotCounter++;
+                          return renderSlotHTML(sound, '؟', 'slot-xxs', 'tile-xxs', sIdx);
+                        }
+                        return renderTileHTML(sound, 'tile-xxs');
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- 3 Missing Sound Pieces Tray -->
+              <div class="flex items-center justify-between gap-1.5 bg-[#FAF8FD] rounded-xl px-2.5 py-1 border border-[#ECE7F5]">
+                <span class="text-[10px] font-bold text-[#5C617E] shrink-0">الناقصة:</span>
+                <div class="tile-group flex items-center gap-2 flex-wrap justify-center">
+                  ${scrambled.map((item, idx) => `
+                    <button type="button" class="letter-tile tile-xs option-btn assemble-choice" data-tile-val="${item}" data-btn-idx="${idx}">
+                      ${item}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" class="no-print reset-card-btn text-[11px] font-bold px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[#5C617E]" title="إعادة الترتيب">↺</button>
+              </div>
+            </article>
+          `;
+        }
+
+        // 6. CHOICE-BASED SINGLE MISSING SLOT (Robot, Raafisa, Bridge, Haraka, Madd, Magic, Sukoon, Past-to-Present)
+        if (['robot', 'raafisa', 'bridge', 'haraka', 'madd', 'magic', 'sukoon', 'past-to-present'].includes(ch.type)) {
+          const tiles = splitWordToTiles(ch.word);
+          const targetIdx = ch.type === 'robot' ? ch.wrongIdx : ch.missingIdx;
+          const tileSz = tiles.length >= 5 ? 'tile-xs' : 'tile-sm';
+          const slotSz = tiles.length >= 5 ? 'slot-xs' : 'slot-sm';
+
+          let extraBadge = '';
+          if (ch.type === 'robot') {
+            extraBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF0F3] text-[#B83B54] border border-[#FF8FA3]">🤖 خطأ موضع</span>`;
+          } else if (ch.type === 'raafisa') {
+            extraBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF0F3] text-[#B83B54] border border-[#FF8FA3]">⚡ رافس: ${ch.raafisaLetter}</span>`;
+          } else if (ch.type === 'magic') {
+            extraBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EEF7FF] text-[#356FA8] border border-[#A2D2FF]">🪄 حركة تغيّر المعنى</span>`;
+          } else if (ch.type === 'past-to-present') {
+            extraBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF8F0] text-[#9A5B13] border border-[#FFD6A5]">الماضي: ${ch.past}</span>`;
+          }
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="single-choice" data-answer="${ch.answer}">
+              ${renderCardHeader(ch, lv, extraBadge)}
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center text-3xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+                  ${ch.pairText ? `<div class="text-[10.5px] font-bold text-[#356FA8] mt-0.5">${ch.pairText}</div>` : ''}
+                </div>
+              </div>
+
+              <!-- Word Display with Target Slot -->
+              <div class="tile-group flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-2xl bg-[#FCFBFD] border border-[#EFEBF7]">
+                ${tiles.map((t, idx) => {
+                  if (idx === targetIdx) {
+                    const ph = ch.type === 'robot' ? `✗ ${ch.wrongDisplay}` : '؟';
+                    return `
+                      <div class="flex flex-col items-center">
+                        ${renderSlotHTML(t.text, ph, slotSz, tileSz, 0)}
+                        ${renderPosGuide(t.joinR, t.joinL)}
+                      </div>
+                    `;
+                  }
+                  const isRaafisaHighlight = ch.type === 'raafisa' && idx === targetIdx - 1;
+                  return `
+                    <div class="flex flex-col items-center">
+                      ${renderTileHTML(t.text, tileSz, isRaafisaHighlight ? 'ring-2 ring-[#FF8FA3] ring-offset-1' : '')}
+                      ${renderPosGuide(t.joinR, t.joinL)}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- 3 Interactive Positional/Haraka Choices -->
+              <div class="flex items-center justify-between gap-2 bg-[#FAF8FD] rounded-xl px-3 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10.5px] font-bold text-[#5C617E]">اختر القطعة:</span>
+                <div class="tile-group flex items-center gap-2">
+                  ${ch.options.map((opt) => `
+                    <button type="button" class="letter-tile tile-sm option-btn single-choice-btn"
+                      data-val="${opt}" data-correct="${opt === ch.answer ? 'true' : 'false'}">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // 7. SCRAMBLED WORD ASSEMBLY (Level 4: 73-96, Level 6 Plural: 133-138, Level 7 Imperative: 157-162)
+        if (ch.type === 'assemble' || ch.type === 'plural' || ch.type === 'verb-imperative') {
+          const tiles = splitWordToTiles(ch.word);
+          const scrambled = scrambleItems(tiles, ch.id * 7 + 3);
+          const tileSz = tiles.length >= 5 ? 'tile-xs' : 'tile-sm';
+          const slotSz = tiles.length >= 5 ? 'slot-xs' : 'slot-sm';
+
+          let badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EFFBF3] border border-[#B7E4C7]">${countArabicLetters(ch.word)} حروف</span>`;
+          if (ch.type === 'plural') {
+            badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF2F5] border border-[#FF8FA3]">المفرد: ${ch.singular}</span>`;
+          } else if (ch.type === 'verb-imperative') {
+            badge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF8F0] text-[#9A5B13] border border-[#FFD6A5]">الماضي: ${ch.past}</span>`;
+          }
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="assemble-slots">
+              ${renderCardHeader(ch, lv, badge)}
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-2xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+              </div>
+
+              <!-- Empty Slots Tray for Physical Tiles -->
+              <div class="tile-group flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-2xl bg-[#FCFBFD] border border-[#EFEBF7]">
+                ${tiles.map((t, idx) => `
+                  <div class="flex flex-col items-center">
+                    ${renderSlotHTML(t.text, String(idx + 1), slotSz, tileSz, idx)}
+                    ${renderPosGuide(t.joinR, t.joinL)}
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Scrambled Reference Tiles -->
+              <div class="flex items-center justify-between gap-1.5 bg-[#FAF8FD] rounded-xl px-2.5 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10px] font-bold text-[#5C617E] shrink-0">القطع:</span>
+                <div class="tile-group flex items-center gap-1.5 flex-wrap justify-center">
+                  ${scrambled.map((t, idx) => `
+                    <button type="button" class="letter-tile ${tileSz} option-btn assemble-choice" data-tile-val="${t.text}" data-btn-idx="${idx}">
+                      ${t.text}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" class="no-print reset-card-btn text-[11px] font-bold px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[#5C617E]" title="إعادة الترتيب">↺</button>
+              </div>
+            </article>
+          `;
+        }
+
+        // 8. LEVEL 5: PRONOUNS & DEMONSTRATIVES (97-120, STRICTLY <= 8 LETTERS!)
+        if (ch.type === 'pronoun') {
+          const fullSentence = `${ch.pronoun} ${ch.rest}`;
+          const letterCount = countArabicLetters(fullSentence);
+          const pronounTiles = splitWordToTiles(ch.pronoun);
+          const restTiles = splitWordToTiles(ch.rest);
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="pronoun-choice" data-answer="${ch.pronoun}">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F8F2FC] text-[#6E498A] border border-[#CDB4DB]">${letterCount} حروف</span>`)}
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-2xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+              </div>
+
+              <!-- Sentence Tiles: [Pronoun Slots] | [Rest Word Tiles] -->
+              <div class="tile-group flex flex-wrap items-center justify-center gap-2 py-1.5 px-2 rounded-2xl bg-[#FCFBFD] border border-[#EFEBF7]">
+                <div class="flex items-center gap-1" data-pronoun-slots="true">
+                  ${pronounTiles.map((t, idx) => renderSlotHTML(t.text, '؟', 'slot-xs', 'tile-xs', idx)).join('')}
+                </div>
+                <span class="text-[#C5CBE3] font-extrabold text-sm">|</span>
+                <div class="flex items-center gap-1">
+                  ${restTiles.map((t) => renderTileHTML(t.text, 'tile-xs')).join('')}
+                </div>
+              </div>
+
+              <!-- 2 Pronoun Options -->
+              <div class="flex items-center justify-between gap-2 bg-[#FAF8FD] rounded-xl px-3 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10.5px] font-bold text-[#5C617E]">اختر الضمير:</span>
+                <div class="flex items-center gap-2">
+                  ${ch.options.map((opt, idx) => `
+                    <button type="button" class="word-pill option-btn pronoun-choice-btn ${idx === 0 ? 'bg-[#CDB4DB]/60' : 'bg-[#A2D2FF]/60'} text-[#2B2D42]"
+                      data-val="${opt}" data-correct="${opt === ch.pronoun ? 'true' : 'false'}">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // 9. LEVEL 6: SUN & MOON LAM (121-126)
+        if (ch.type === 'lam') {
+          const fullTiles = splitWordToTiles(ch.fullWord);
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="lam-choice" data-answer="${ch.answer}">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF2F5] border border-[#FF8FA3]">الـ + ${ch.baseWord}</span>`)}
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-2xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+              </div>
+
+              <!-- Word with [ا][لـ] slots + rest of word -->
+              <div class="tile-group flex items-center justify-center gap-1 py-1.5 px-2 rounded-2xl bg-[#FCFBFD] border border-[#EFEBF7]">
+                ${fullTiles.map((t, idx) => {
+                  if (idx < 2) {
+                    return renderSlotHTML(t.text, idx === 0 ? 'ا' : 'لـ', 'slot-xs', 'tile-xs', idx);
+                  }
+                  return renderTileHTML(t.text, 'tile-xs');
+                }).join('')}
+              </div>
+
+              <!-- Sun vs Moon Classification Buttons -->
+              <div class="flex items-center justify-between gap-2 bg-[#FAF8FD] rounded-xl px-2.5 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10.5px] font-bold text-[#5C617E]">نوع اللام:</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" class="word-pill option-btn lam-choice-btn bg-[#FFE599] text-[#2B2D42] text-xs"
+                    data-val="شمسية" data-correct="${ch.answer === 'شمسية' ? 'true' : 'false'}">
+                    ☀️ شمسية
+                  </button>
+                  <button type="button" class="word-pill option-btn lam-choice-btn bg-[#A2D2FF] text-[#2B2D42] text-xs"
+                    data-val="قمرية" data-correct="${ch.answer === 'قمرية' ? 'true' : 'false'}">
+                    🌙 قمرية
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // 10. LEVEL 6: FEMININE TAA MARBOUTA (127-132)
+        if (ch.type === 'feminine') {
+          const femTiles = splitWordToTiles(ch.fem);
+          const lastIdx = femTiles.length - 1;
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="single-choice" data-answer="${ch.answer}">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF2F5] border border-[#FF8FA3]">${ch.masc} ← مؤنث</span>`)}
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-2xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+              </div>
+
+              <div class="tile-group flex items-center justify-center gap-1 py-1.5 px-2 rounded-2xl bg-[#FCFBFD] border border-[#EFEBF7]">
+                ${femTiles.map((t, idx) => {
+                  if (idx === lastIdx) {
+                    return renderSlotHTML(t.text, '؟', 'slot-xs', 'tile-xs', 0);
+                  }
+                  return renderTileHTML(t.text, 'tile-xs');
+                }).join('')}
+              </div>
+
+              <div class="flex items-center justify-between gap-2 bg-[#FAF8FD] rounded-xl px-3 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10.5px] font-bold text-[#5C617E]">اختر التاء:</span>
+                <div class="tile-group flex items-center gap-2.5">
+                  ${ch.options.map((opt) => `
+                    <button type="button" class="letter-tile tile-sm option-btn single-choice-btn"
+                      data-val="${opt}" data-correct="${opt === ch.answer ? 'true' : 'false'}">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // 11. LEVEL 6: GOLDEN SENTENCE RACE (139-144, STRICTLY <= 8 LETTERS!)
+        if (ch.type === 'sentence') {
+          const fullSentence = ch.words.join(' ');
+          const letterCount = countArabicLetters(fullSentence);
+          const wordTileArrays = splitSentenceToWordTiles(fullSentence);
+          const scrambledWords = [ch.words[1], ch.words[0]];
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="sentence-race"
+              data-word-0="${ch.words[0]}" data-word-1="${ch.words[1]}">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF2F5] text-[#B33952] border border-[#FF8FA3]">${letterCount} حروف</span>`)}
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-2xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+              </div>
+
+              <!-- Scrambled 2 Word Pills to Click in Correct Order -->
+              <div class="flex items-center justify-between gap-2 bg-[#FAF8FD] rounded-xl px-2.5 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10px] font-bold text-[#5C617E] shrink-0">رتّب:</span>
+                <div class="flex items-center gap-2">
+                  ${scrambledWords.map((w, idx) => `
+                    <button type="button" class="word-pill option-btn sentence-word-btn ${idx === 0 ? 'bg-[#FFE599]' : 'bg-[#B7E4C7]'} text-[#2B2D42] text-sm"
+                      data-word-val="${w}" data-btn-idx="${idx}">
+                      ${w}
+                    </button>
+                  `).join('')}
+                </div>
+                <button type="button" class="no-print reset-card-btn text-[11px] font-bold px-1.5 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[#5C617E]" title="إعادة الترتيب">↺</button>
+              </div>
+
+              <!-- Sentence Physical Tile Drop-Zones -->
+              <div class="tile-group flex flex-wrap items-center justify-center gap-1.5 py-1.5 px-1.5 rounded-2xl bg-[#FCFBFD] border border-[#EFEBF7]">
+                <div class="flex items-center gap-1" data-sentence-word-idx="0">
+                  ${wordTileArrays[0].map((t, i) => renderSlotHTML(t.text, String(i + 1), 'slot-xs', 'tile-xs', i)).join('')}
+                </div>
+                <span class="text-[#C5CBE3] font-extrabold text-xs">|</span>
+                <div class="flex items-center gap-1" data-sentence-word-idx="1">
+                  ${wordTileArrays[1].map((t, i) => renderSlotHTML(t.text, String(i + 1 + wordTileArrays[0].length), 'slot-xs', 'tile-xs', i + wordTileArrays[0].length)).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // 12. LEVEL 7: VERB TENSE IDENTIFICATION (145-150)
+        if (ch.type === 'verb-tense') {
+          const verbTiles = splitWordToTiles(ch.word);
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="verb-tense-choice" data-answer="${ch.answer}">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF8F0] text-[#9A5B13] border border-[#FFD6A5]">${ch.clue}</span>`)}
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-2xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+              </div>
+
+              <!-- Verb Rendered in Positional Tiles -->
+              <div class="tile-group flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-2xl bg-[#FCFBFD] border border-[#EFEBF7]">
+                ${verbTiles.map((t) => `
+                  <div class="flex flex-col items-center">
+                    ${renderTileHTML(t.text, 'tile-sm')}
+                    ${renderPosGuide(t.joinR, t.joinL)}
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- 3 Tense Classification Buttons -->
+              <div class="flex items-center justify-between gap-1.5 bg-[#FAF8FD] rounded-xl px-2 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10px] font-bold text-[#5C617E] shrink-0">الزمن:</span>
+                <div class="flex items-center gap-1.5 flex-wrap justify-center">
+                  <button type="button" class="word-pill option-btn verb-tense-btn bg-[#FFE599] text-[#2B2D42] text-xs px-2.5 py-1"
+                    data-val="ماضٍ" data-correct="${ch.answer === 'ماضٍ' ? 'true' : 'false'}">
+                    ⏳ ماضٍ
+                  </button>
+                  <button type="button" class="word-pill option-btn verb-tense-btn bg-[#B7E4C7] text-[#2B2D42] text-xs px-2.5 py-1"
+                    data-val="مضارع" data-correct="${ch.answer === 'مضارع' ? 'true' : 'false'}">
+                    ⚡ مضارع
+                  </button>
+                  <button type="button" class="word-pill option-btn verb-tense-btn bg-[#FFD6A5] text-[#2B2D42] text-xs px-2.5 py-1"
+                    data-val="أمر" data-correct="${ch.answer === 'أمر' ? 'true' : 'false'}">
+                    👉 أمر
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        // 13. LEVEL 7: VERB IN SENTENCE (163-168, STRICTLY <= 8 LETTERS!)
+        if (ch.type === 'verb-sentence') {
+          const fullSentence = `${ch.verb} ${ch.rest}`;
+          const letterCount = countArabicLetters(fullSentence);
+          const verbTiles = splitWordToTiles(ch.verb);
+          const restTiles = splitWordToTiles(ch.rest);
+          const pillColors = ['bg-[#FFE599]', 'bg-[#B7E4C7]', 'bg-[#FFD6A5]'];
+
+          return `
+            <article class="challenge-card" data-challenge-id="${ch.id}" data-type="verb-sentence-choice" data-answer="${ch.verb}">
+              ${renderCardHeader(ch, lv, `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF8F0] text-[#9A5B13] border border-[#FFD6A5]">${ch.badge} • ${letterCount} حروف</span>`)}
+
+              <div class="flex items-center gap-2.5">
+                <div class="w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center text-2xl border-2" style="background:${lv.softBg}; border-color:${lv.border};">
+                  ${ch.emoji}
+                </div>
+                <p class="text-[11.5px] font-bold text-[#2B2D42] leading-snug">${ch.prompt}</p>
+              </div>
+
+              <!-- Sentence Tiles: [Verb Slots] | [Rest Word Tiles] -->
+              <div class="tile-group flex flex-wrap items-center justify-center gap-1.5 py-1.5 px-1.5 rounded-2xl bg-[#FCFBFD] border border-[#EFEBF7]">
+                <div class="flex items-center gap-1" data-verb-slots="true">
+                  ${verbTiles.map((t, idx) => renderSlotHTML(t.text, '؟', 'slot-xs', 'tile-xs', idx)).join('')}
+                </div>
+                <span class="text-[#C5CBE3] font-extrabold text-sm">|</span>
+                <div class="flex items-center gap-1">
+                  ${restTiles.map((t) => renderTileHTML(t.text, 'tile-xs')).join('')}
+                </div>
+              </div>
+
+              <!-- 3 Verb Options (Past / Present / Imperative) -->
+              <div class="flex items-center justify-between gap-1.5 bg-[#FAF8FD] rounded-xl px-2 py-1.5 border border-[#ECE7F5]">
+                <span class="text-[10px] font-bold text-[#5C617E] shrink-0">الفعل:</span>
+                <div class="flex items-center gap-1.5 flex-wrap justify-center">
+                  ${ch.options.map((opt, idx) => `
+                    <button type="button" class="word-pill option-btn verb-sentence-btn ${pillColors[idx % pillColors.length]} text-[#2B2D42] text-xs px-2.5 py-1"
+                      data-val="${opt}" data-correct="${opt === ch.verb ? 'true' : 'false'}">
+                      ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        return '';
+      }
+
+      /* ==========================================================
+         8. RENDER CHALLENGE PAGE (4 CARDS IN 2x2 GRID)
+         ========================================================== */
+      function renderChallengePage(lv, pageChallenges, pageNum, levelSubPage) {
+        const startId = pageChallenges[0].id;
+        const endId = pageChallenges[pageChallenges.length - 1].id;
+
+        return `
+          <section class="book-page" data-section="level-${lv.id}" data-page-num="${pageNum}" aria-label="المستوى ${lv.id} - صفحة ${pageNum}">
+            <div class="page-inner">
+              <!-- Compact Colorful Level Page Header -->
+              <header class="flex items-center justify-between gap-2 pb-1.5 border-b-[2.5px] border-dashed" style="border-color:${lv.color};">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-xl font-bold text-xs sm:text-sm text-[#2B2D42] border-b-[3px]"
+                    style="background:${lv.color}; border-color:${lv.edge};">
+                    ${lv.icon} المستوى ${lv.id} • ${lv.title}
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border" style="border-color:${lv.color};">
+                    تحدي ${startId} - ${endId}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-1 bg-white px-2.5 py-0.5 rounded-full border border-[#FFE599]">
+                  <span class="text-[10.5px] font-bold text-[#5C617E] ml-0.5">القسم ${levelSubPage} من 6</span>
+                  <span class="text-xs">⭐</span>
+                </div>
+              </header>
+
+              <!-- 2x2 Challenge Cards Grid -->
+              <div class="challenges-grid">
+                ${pageChallenges.map((ch) => renderChallengeCard(ch, lv)).join('')}
+              </div>
+
+              ${renderPageFooter(pageNum, `المستوى ${lv.id}: ${lv.title}`)}
+            </div>
+          </section>
+        `;
+      }
+
+      /* ==========================================================
+         9. ASSEMBLE ALL 45 A4 PAGES INTO THE DOM
+         ========================================================== */
+      function buildBook() {
+        const stage = document.getElementById('bookStage');
+        if (!stage) return;
+
+        const htmlParts = [];
+        htmlParts.push(renderCoverPage()); // Page 1
+        htmlParts.push(renderMapPage());   // Page 2
+
+        let currentPage = 3;
+        LEVELS.forEach((lv) => {
+          // Level Intro Poster Page
+          htmlParts.push(renderLevelPosterPage(lv, currentPage));
+          currentPage++;
+
+          // 6 Challenge Pages (4 cards each = 24 challenges)
+          const levelChallenges = CHALLENGES.filter((c) => c.level === lv.id);
+          for (let i = 0; i < levelChallenges.length; i += 4) {
+            const slice = levelChallenges.slice(i, i + 4);
+            const subPage = Math.floor(i / 4) + 1;
+            htmlParts.push(renderChallengePage(lv, slice, currentPage, subPage));
+            currentPage++;
+          }
+        });
+
+        // Final Page 45: Certificate
+        htmlParts.push(renderCertificatePage());
+
+        stage.innerHTML = htmlParts.join('');
+        assignPastelColors(stage, false);
+      }
+
+      /* ==========================================================
+         10. INTERACTIVE ENGINE (SOLVING, PROGRESS, RESET, NAV)
+         ========================================================== */
+      function updateProgressUI() {
+        const count = solvedSet.size;
+        const textEl = document.getElementById('progressCountText');
+        const fillEl = document.getElementById('progressBarFill');
+        if (textEl) textEl.textContent = `${count} / ${TOTAL_CHALLENGES}`;
+        if (fillEl) fillEl.style.width = `${Math.round((count / TOTAL_CHALLENGES) * 100)}%`;
+      }
+
+      function markChallengeSolved(card) {
+        const id = Number(card.getAttribute('data-challenge-id'));
+        card.classList.add('card-solved');
+        const starBtn = card.querySelector('.card-star-btn');
+        if (starBtn) {
+          starBtn.classList.add('star-lit');
+          starBtn.classList.remove('star-animate');
+          void starBtn.offsetWidth;
+          starBtn.classList.add('star-animate');
+        }
+        if (!solvedSet.has(id)) {
+          solvedSet.add(id);
+          updateProgressUI();
+        }
+      }
+
+      function fillSlotWithTile(slot, text, colorClass) {
+        const userTile = slot.querySelector('.slot-user-tile');
+        if (!userTile) return;
+        PASTEL_CLASSES.forEach((c) => userTile.classList.remove(c));
+        userTile.classList.add(colorClass || 'tile-mint', 'tile-pop');
+        userTile.textContent = text;
+        slot.classList.add('has-user-fill');
+      }
+
+      function getTilePastelClass(el) {
+        return PASTEL_CLASSES.find((c) => el.classList.contains(c)) || 'tile-mint';
+      }
+
+      function resetCard(card) {
+        card.classList.remove('card-solved', 'card-wrong-shake');
+        card.querySelectorAll('.tile-slot').forEach((slot) => {
+          slot.classList.remove('has-user-fill');
+          slot.removeAttribute('data-from-btn');
+          const ut = slot.querySelector('.slot-user-tile');
+          if (ut) ut.textContent = '';
+        });
+        card.querySelectorAll('.option-btn').forEach((btn) => {
+          btn.classList.remove('opt-used', 'opt-correct', 'opt-wrong');
+        });
+        card.removeAttribute('data-picked-words');
+      }
+
+      function initCardInteractions() {
+        const stage = document.getElementById('bookStage');
+        if (!stage) return;
+
+        stage.addEventListener('click', (e) => {
+          // 1. Star toggle click (allows manual coloring for kids too)
+          const starBtn = e.target.closest('.card-star-btn');
+          if (starBtn) {
+            const card = starBtn.closest('.challenge-card');
+            const id = Number(card.getAttribute('data-challenge-id'));
+            const isNowLit = starBtn.classList.toggle('star-lit');
+            if (isNowLit) {
+              solvedSet.add(id);
+              starBtn.classList.add('star-animate');
+            } else {
+              solvedSet.delete(id);
+            }
+            updateProgressUI();
+            return;
+          }
+
+          // 2. Reset button on assemble/sentence cards
+          const resetBtn = e.target.closest('.reset-card-btn');
+          if (resetBtn) {
+            const card = resetBtn.closest('.challenge-card');
+            if (card) resetCard(card);
+            return;
+          }
+
+          // 3. Remove user-placed tile by clicking on it (for assemble cards)
+          const placedUserTile = e.target.closest('.slot-user-tile');
+          if (placedUserTile && document.body.classList.contains('exercise-mode')) {
+            const slot = placedUserTile.closest('.tile-slot');
+            const card = placedUserTile.closest('.challenge-card');
+            if (card && card.getAttribute('data-type') === 'assemble-slots' && slot) {
+              const btnIdx = slot.getAttribute('data-from-btn');
+              if (btnIdx !== null) {
+                const origBtn = card.querySelector(`.assemble-choice[data-btn-idx="${btnIdx}"]`);
+                if (origBtn) origBtn.classList.remove('opt-used');
+              }
+              slot.classList.remove('has-user-fill');
+              slot.removeAttribute('data-from-btn');
+              placedUserTile.textContent = '';
+              card.classList.remove('card-solved');
+            }
+            return;
+          }
+
+          // 4. Single-choice tile buttons (Robot, Raafisa, Bridge, Haraka, Madd, Magic, Sukoon, Feminine)
+          const singleBtn = e.target.closest('.single-choice-btn');
+          if (singleBtn) {
+            const card = singleBtn.closest('.challenge-card');
+            const isCorrect = singleBtn.getAttribute('data-correct') === 'true';
+
+            if (isCorrect) {
+              card.querySelectorAll('.single-choice-btn').forEach((b) => b.classList.remove('opt-wrong'));
+              singleBtn.classList.add('opt-correct');
+              const slot = card.querySelector('.tile-slot');
+              if (slot) {
+                fillSlotWithTile(slot, singleBtn.getAttribute('data-val'), getTilePastelClass(singleBtn));
+              }
+              markChallengeSolved(card);
+              showToast(`أحسنت! إجابة تحدي ${card.getAttribute('data-challenge-id')} صحيحة!`, '🌟');
+            } else {
+              singleBtn.classList.remove('opt-wrong');
+              void singleBtn.offsetWidth;
+              singleBtn.classList.add('opt-wrong');
+              showToast('حاول مرة أخرى! انتبه لاتصال الحرف وحركته', '💡');
+            }
+            return;
+          }
+
+          // 5. Pronoun Choice Buttons (Level 4: 73-96)
+          const pronounBtn = e.target.closest('.pronoun-choice-btn');
+          if (pronounBtn) {
+            const card = pronounBtn.closest('.challenge-card');
+            const isCorrect = pronounBtn.getAttribute('data-correct') === 'true';
+
+            if (isCorrect) {
+              card.querySelectorAll('.pronoun-choice-btn').forEach((b) => b.classList.remove('opt-wrong'));
+              pronounBtn.classList.add('opt-correct');
+              const pTiles = splitWordToTiles(pronounBtn.getAttribute('data-val'));
+              const slots = card.querySelectorAll('[data-pronoun-slots] .tile-slot');
+              slots.forEach((slot, i) => {
+                if (pTiles[i]) {
+                  fillSlotWithTile(slot, pTiles[i].text, PASTEL_CLASSES[(i + 2) % PASTEL_CLASSES.length]);
+                }
+              });
+              markChallengeSolved(card);
+              showToast(`رائع! الجملة صحيحة ومكتملة!`, '🌟');
+            } else {
+              pronounBtn.classList.remove('opt-wrong');
+              void pronounBtn.offsetWidth;
+              pronounBtn.classList.add('opt-wrong');
+              showToast('تأكد من المذكر والمؤنث والمفرد والجمع وحاول مجدداً', '💡');
+            }
+            return;
+          }
+
+          // 6. Sun / Moon Lam Classification Buttons (Level 5: 97-102)
+          const lamBtn = e.target.closest('.lam-choice-btn');
+          if (lamBtn) {
+            const card = lamBtn.closest('.challenge-card');
+            const isCorrect = lamBtn.getAttribute('data-correct') === 'true';
+
+            if (isCorrect) {
+              card.querySelectorAll('.lam-choice-btn').forEach((b) => b.classList.remove('opt-wrong'));
+              lamBtn.classList.add('opt-correct');
+              const slots = card.querySelectorAll('.tile-slot');
+              slots.forEach((slot, i) => {
+                fillSlotWithTile(slot, slot.getAttribute('data-expected'), i === 0 ? 'tile-yellow' : 'tile-blue');
+              });
+              markChallengeSolved(card);
+              showToast(`ممتاز! تصنيف اللام صحيح تماماً!`, '🌟');
+            } else {
+              lamBtn.classList.remove('opt-wrong');
+              void lamBtn.offsetWidth;
+              lamBtn.classList.add('opt-wrong');
+              showToast('تذكّر: اللام الشمسية بعدها شدّة، والقمرية عليها سكون!', '💡');
+            }
+            return;
+          }
+
+          // 7. Scrambled Tile Assembly Buttons (Family 1-8, Level 3 49-72, Plural 109-114, Verb Convert 127-138)
+          const asmBtn = e.target.closest('.assemble-choice');
+          if (asmBtn) {
+            if (document.body.classList.contains('solution-mode')) {
+              showToast('انتقل إلى وضع التمرين لتجربة التركيب بنفسك!', '🧩');
+              return;
+            }
+            const card = asmBtn.closest('.challenge-card');
+            const emptySlots = Array.from(card.querySelectorAll('.tile-slot:not(.has-user-fill)'));
+            if (emptySlots.length === 0) return;
+
+            const nextSlot = emptySlots[0];
+            fillSlotWithTile(nextSlot, asmBtn.getAttribute('data-tile-val'), getTilePastelClass(asmBtn));
+            nextSlot.setAttribute('data-from-btn', asmBtn.getAttribute('data-btn-idx'));
+            asmBtn.classList.add('opt-used');
+
+            // Check if all slots are now filled
+            const allSlots = Array.from(card.querySelectorAll('.tile-slot'));
+            const allFilled = allSlots.every((s) => s.classList.contains('has-user-fill'));
+            if (allFilled) {
+              const allCorrect = allSlots.every(
+                (s) => s.querySelector('.slot-user-tile').textContent.trim() === s.getAttribute('data-expected').trim()
+              );
+              if (allCorrect) {
+                markChallengeSolved(card);
+                showToast(`ممتاز يا بطل! ركّبت التحدي ${card.getAttribute('data-challenge-id')} بنجاح!`, '🎉');
+              } else {
+                card.classList.remove('card-wrong-shake');
+                void card.offsetWidth;
+                card.classList.add('card-wrong-shake');
+                showToast('الترتيب يحتاج تعديلاً! اضغط على أي قطعة لتبديلها أو ↺ للإعادة', '💡');
+              }
+            }
+            return;
+          }
+
+          // 8. Golden Sentence Race Buttons (Level 5: 115-120)
+          const sentBtn = e.target.closest('.sentence-word-btn');
+          if (sentBtn) {
+            if (document.body.classList.contains('solution-mode')) {
+              showToast('انتقل إلى وضع التمرين لتجربة ترتيب الجملة!', '🧩');
+              return;
+            }
+            const card = sentBtn.closest('.challenge-card');
+            const wordVal = sentBtn.getAttribute('data-word-val');
+            const picked = card.getAttribute('data-picked-words')
+              ? card.getAttribute('data-picked-words').split('|')
+              : [];
+
+            if (picked.length >= 2) return;
+            const slotGroupIdx = picked.length;
+            picked.push(wordVal);
+            card.setAttribute('data-picked-words', picked.join('|'));
+            sentBtn.classList.add('opt-used');
+
+            // Fill that word's tile slots
+            const wTiles = splitWordToTiles(wordVal);
+            const groupEl = card.querySelector(`[data-sentence-word-idx="${slotGroupIdx}"]`);
+            if (groupEl) {
+              const slots = groupEl.querySelectorAll('.tile-slot');
+              slots.forEach((slot, i) => {
+                if (wTiles[i]) {
+                  fillSlotWithTile(slot, wTiles[i].text, PASTEL_CLASSES[(i + slotGroupIdx * 3) % PASTEL_CLASSES.length]);
+                }
+              });
+            }
+
+            if (picked.length === 2) {
+              const expected0 = card.getAttribute('data-word-0');
+              const expected1 = card.getAttribute('data-word-1');
+              if (picked[0] === expected0 && picked[1] === expected1) {
+                markChallengeSolved(card);
+                showToast(`عبقري! ركّبت الجملة «${expected0} ${expected1}» بنجاح!`, '🏆');
+              } else {
+                card.classList.remove('card-wrong-shake');
+                void card.offsetWidth;
+                card.classList.add('card-wrong-shake');
+                showToast('اعكس ترتيب الكلمتين! اضغط ↺ للمحاولة مرة أخرى', '💡');
+              }
+            }
+            return;
+          }
+
+          // 9. Level 6: Verb Tense Identification Buttons (121-126)
+          const verbTenseBtn = e.target.closest('.verb-tense-btn');
+          if (verbTenseBtn) {
+            const card = verbTenseBtn.closest('.challenge-card');
+            const isCorrect = verbTenseBtn.getAttribute('data-correct') === 'true';
+
+            if (isCorrect) {
+              card.querySelectorAll('.verb-tense-btn').forEach((b) => b.classList.remove('opt-wrong'));
+              verbTenseBtn.classList.add('opt-correct');
+              const slot = card.querySelector('.tile-slot');
+              if (slot) {
+                fillSlotWithTile(slot, slot.getAttribute('data-expected'), 'tile-peach');
+              }
+              markChallengeSolved(card);
+              showToast(`أحسنت! حددت زمن الفعل (${verbTenseBtn.getAttribute('data-val')}) بدقة!`, '⚡');
+            } else {
+              verbTenseBtn.classList.remove('opt-wrong');
+              void verbTenseBtn.offsetWidth;
+              verbTenseBtn.classList.add('opt-wrong');
+              showToast('تذكّر: الماضي حدث وانتهى، المضارع يحدث الآن، والأمر طلب!', '💡');
+            }
+            return;
+          }
+
+          // 10. Level 6: Verb in Sentence Buttons (139-144)
+          const verbSentBtn = e.target.closest('.verb-sentence-btn');
+          if (verbSentBtn) {
+            const card = verbSentBtn.closest('.challenge-card');
+            const isCorrect = verbSentBtn.getAttribute('data-correct') === 'true';
+
+            if (isCorrect) {
+              card.querySelectorAll('.verb-sentence-btn').forEach((b) => b.classList.remove('opt-wrong'));
+              verbSentBtn.classList.add('opt-correct');
+              const vTiles = splitWordToTiles(verbSentBtn.getAttribute('data-val'));
+              const slots = card.querySelectorAll('[data-verb-slots] .tile-slot');
+              slots.forEach((slot, i) => {
+                if (vTiles[i]) {
+                  fillSlotWithTile(slot, vTiles[i].text, PASTEL_CLASSES[(i + 4) % PASTEL_CLASSES.length]);
+                }
+              });
+              markChallengeSolved(card);
+              showToast(`رائع! اخترت الفعل المناسب للجملة بنجاح!`, '🌟');
+            } else {
+              verbSentBtn.classList.remove('opt-wrong');
+              void verbSentBtn.offsetWidth;
+              verbSentBtn.classList.add('opt-wrong');
+              showToast('اقرأ زمن الجملة جيداً (بالأمس / الآن / طلب) وحاول مجدداً!', '💡');
+            }
+          }
+        });
+      }
+
+      /* ==========================================================
+         11. TOP TOOLBAR CONTROLS (NAV, MODE, SHUFFLE, PRINT)
+         ========================================================== */
+      function initToolbar() {
+        // Section Tabs
+        const tabs = document.querySelectorAll('.nav-tab');
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-section');
+
+            tabs.forEach((t) => {
+              t.classList.remove('bg-[#2B2D42]', 'text-white', 'shadow-sm');
+            });
+            tab.classList.add('bg-[#2B2D42]', 'text-white', 'shadow-sm');
+
+            const pages = document.querySelectorAll('.book-page');
+            pages.forEach((p) => {
+              const sec = p.getAttribute('data-section');
+              if (target === 'all' || sec === target) {
+                p.classList.remove('hidden-page');
+              } else {
+                p.classList.add('hidden-page');
+              }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        });
+
+        // Mode Toggle: Exercise Mode vs Solution Mode
+        const modeBtn = document.getElementById('modeToggleBtn');
+        const modeLabel = document.getElementById('modeLabel');
+        const modeIcon = document.getElementById('modeIcon');
+
+        if (modeBtn) {
+          modeBtn.addEventListener('click', () => {
+            const isNowSolution = document.body.classList.toggle('solution-mode');
+            document.body.classList.toggle('exercise-mode', !isNowSolution);
+
+            if (isNowSolution) {
+              modeLabel.textContent = 'وضع التمرين (للطفل والطباعة)';
+              modeIcon.textContent = '🧩';
+              modeBtn.classList.remove('bg-[#B7E4C7]', 'border-[#84C79E]', 'hover:bg-[#A3DCBA]');
+              modeBtn.classList.add('bg-[#FFAFCC]', 'border-[#E087A8]', 'hover:bg-[#FF9BBF]');
+              showToast('تم تفعيل وضع الحل — جميع قطع الإجابات ظاهرة الآن', '👁️');
+            } else {
+              modeLabel.textContent = 'وضع الحل (دليل الإجابات)';
+              modeIcon.textContent = '👁️';
+              modeBtn.classList.remove('bg-[#FFAFCC]', 'border-[#E087A8]', 'hover:bg-[#FF9BBF]');
+              modeBtn.classList.add('bg-[#B7E4C7]', 'border-[#84C79E]', 'hover:bg-[#A3DCBA]');
+              showToast('تم تفعيل وضع التمرين — المربعات فارغة لقطع الطفل والطباعة', '🧩');
+            }
+          });
+        }
+
+        // Shuffle Pastel Colors
+        const shuffleBtn = document.getElementById('shuffleColorsBtn');
+        if (shuffleBtn) {
+          shuffleBtn.addEventListener('click', () => {
+            assignPastelColors(document, true);
+            showToast(`تم توزيع ألوان الباستيل عشوائياً على جميع الـ ${TOTAL_CHALLENGES} تحدياً!`, '🎨');
+          });
+        }
+
+        // Print / Save PDF
+        const printBtn = document.getElementById('printBtn');
+        if (printBtn) {
+          printBtn.addEventListener('click', () => {
+            try {
+              window.print();
+            } catch (err) {
+              console.error('Print failed:', err);
+              showToast('استخدم Ctrl+P أو Cmd+P لحفظ الكتاب بصيغة PDF', '🖨️');
+            }
+          });
+        }
+      }
+
+      // Boot App
+      window.addEventListener('DOMContentLoaded', () => {
+        buildBook();
+        initCardInteractions();
+        initToolbar();
+        updateProgressUI();
+      });
+    })();
+  </script>
+</body>
+</html>
