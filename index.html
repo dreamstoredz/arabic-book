@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مغامرة الحروف — كتاب التحديات الشامل (168 تحدياً)</title>
+  <title>مغامرة الحروف — كتاب التحديات الشامل (200 تحدياً)</title>
 
   <!-- Google Fonts: Readex Pro & Noto Sans Arabic (Crisp harakat alignment, playful rounded Arabic & clean Western numerals 0-9) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -149,6 +149,13 @@
       background: linear-gradient(180deg, #FFFDF7 0%, #FFF9EB 100%);
     }
 
+    .book-page.thankyou-page::before {
+      inset: 6mm;
+      border-radius: 26px;
+      border: 4px solid #CDB4DB;
+      background: radial-gradient(circle at 12% 12%, rgba(255,229,153,.35), transparent 28%), radial-gradient(circle at 88% 88%, rgba(205,180,219,.35), transparent 30%), linear-gradient(145deg, #FFFDF7 0%, #F9F3FF 52%, #FFF9EB 100%);
+    }
+
     .page-inner {
       position: relative;
       z-index: 1;
@@ -189,6 +196,38 @@
         grid-template-columns: 1fr;
         grid-template-rows: auto;
       }
+    }
+
+    /* DREAM STORE brand layer: vivid purple + sunshine yellow, retaining the original pastel tile system */
+    :root {
+      --brand-purple: #7628B8;
+      --brand-purple-deep: #4D167D;
+      --brand-yellow: #FFC928;
+      --brand-ink: #302044;
+    }
+    .dream-brand {
+      display:inline-flex; align-items:center; gap:9px; direction:ltr;
+      color:var(--brand-purple-deep); font-weight:900; letter-spacing:.04em;
+    }
+    .dream-brand-mark {
+      width:38px;height:38px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;
+      background:linear-gradient(145deg,#8E42D0,#5D1A98); color:#fff;
+      border-bottom:4px solid #43116F; box-shadow:0 4px 10px rgba(87,31,132,.2);
+      font-size:21px;
+    }
+    .dream-brand-name { line-height:1; font-size:17px; }
+    .dream-brand-name small { display:block;color:#D79B00;font-size:10px;letter-spacing:.16em;margin-top:4px; }
+    .brand-ribbon {
+      background:linear-gradient(100deg,#64219D,#8A3CC5);color:#fff;
+      border-bottom:5px solid #45106F;box-shadow:0 5px 12px rgba(82,29,124,.18);
+    }
+    .brand-yellow { color:#B77A00; }
+    .picture-riddle-card { border-color:#D9C1F0; background:linear-gradient(145deg,#fff 0%,#FFFCF2 100%); }
+    .picture-clue {
+      width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+      font-size:48px;background:linear-gradient(145deg,#FFF3B8,#FFE08A);
+      border:3px solid #F0C64D;box-shadow:0 5px 0 #DCA92D,0 8px 12px rgba(50,30,70,.09);
+      margin:auto;
     }
 
     /* ============================================================
@@ -614,6 +653,16 @@
         grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
       }
     }
+
+    .adventure-choice { border:2px solid #DCC8EC; background:#fff; color:#35234A; border-radius:14px; padding:9px 10px; font-weight:800; font-size:13px; line-height:1.5; box-shadow:0 3px 0 #E9DDF3; transition:transform .15s,background .15s,border-color .15s; }
+    .adventure-choice:hover { transform:translateY(-2px); border-color:#9A65C6; background:#FBF7FF; }
+    .adventure-choice.opt-correct { background:#DDF7E6!important; border-color:#49A66B!important; color:#176437!important; box-shadow:0 3px 0 #A9DDBA!important; }
+    .adventure-choice.opt-wrong { background:#FFE4E8!important; border-color:#E4778A!important; animation:shake .25s; }
+    .adventure-prompt { background:linear-gradient(135deg,#FFF9E7,#F8F1FF); border:1.5px dashed #C9A9E3; border-radius:16px; padding:10px; text-align:center; color:#39264E; font-weight:800; }
+    .adventure-symbol { font-size:30px; line-height:1.2; }
+
+
+
   </style>
 </head>
 <body class="exercise-mode">
@@ -628,12 +677,10 @@
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <!-- Brand -->
         <div class="flex items-center gap-2.5">
-          <span class="w-10 h-10 rounded-xl bg-[#FFAFCC] border-b-4 border-[#E087A8] flex items-center justify-center font-arabic font-extrabold text-xl text-[#2B2D42] shadow-sm">
-            أ
-          </span>
+          <span class="w-10 h-10 rounded-xl bg-[#7628B8] border-b-4 border-[#4D167D] flex items-center justify-center text-2xl text-white shadow-sm">📖</span>
           <div class="leading-tight">
-            <div class="font-display font-bold text-base text-[#2B2D42]">مغامرة الحروف — كتاب التحديات الشامل</div>
-            <div class="text-[11px] font-semibold text-[#5C617E]">168 تحدياً • 7 مستويات • 52 صفحة A4 للطباعة</div>
+            <div class="font-display font-black text-base text-[#7628B8]">DREAM STORE <span class="text-[#D79B00]">|</span> مغامرة الحروف</div>
+            <div class="text-[11px] font-semibold text-[#5C617E]">200 تحدياً • 7 مستويات + مغامرتان إضافيتان • 61 صفحة A4 للطباعة</div>
           </div>
         </div>
 
@@ -643,7 +690,7 @@
           <div class="flex flex-col">
             <div class="flex items-center justify-between gap-3 text-xs font-bold text-[#2B2D42]">
               <span>تقدم البطل:</span>
-              <span id="progressCountText" class="text-[#C88418]">0 / 168</span>
+              <span id="progressCountText" class="text-[#C88418]">0 / 200</span>
             </div>
             <div class="w-32 sm:w-40 h-2 bg-[#EFE7D1] rounded-full overflow-hidden mt-1">
               <div id="progressBarFill" class="h-full bg-gradient-to-l from-[#FFAFCC] via-[#FFE599] to-[#6CC492] rounded-full transition-all duration-300" style="width: 0%;"></div>
@@ -676,7 +723,7 @@
       <!-- Row 2: Section Filter Tabs (All 7 Levels + Intro + Certificate) -->
       <nav id="sectionNav" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100" aria-label="أقسام الكتاب">
         <button data-section="all" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#2B2D42] text-white shadow-sm transition-all">
-          كل الكتاب (52 صفحة)
+          كل الكتاب (61 صفحة)
         </button>
         <button data-section="intro" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#F6F3FA] text-[#2B2D42] hover:bg-[#ECE5F6] transition-all">
           الغلاف والخريطة
@@ -702,8 +749,14 @@
         <button data-section="level-7" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FFF8F0] text-[#2B2D42] border border-[#FFD6A5] hover:bg-[#FFEBD4] transition-all">
           المستوى 7 (145-168)
         </button>
+        <button data-section="picture-riddles" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#F7F1FC] text-[#5D238A] border border-[#CDB4DB] hover:bg-[#EDE0F8] transition-all">
+          🖼️ ألغاز الصور (169-180)
+        </button>
+        <button data-section="game-adventures" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FFF8F0] text-[#7A4A00] border border-[#FFD6A5] hover:bg-[#FFEBD4] transition-all">
+          🎮 مغامرات الألعاب (181-200)
+        </button>
         <button data-section="certificate" class="nav-tab px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FFF9E6] text-[#2B2D42] border border-[#FFE599] hover:bg-[#FFF0C2] transition-all">
-          الشهادة (صفحة 52)
+          الشهادة (صفحة 61)
         </button>
       </nav>
     </div>
@@ -716,12 +769,12 @@
   </div>
 
   <!-- ============================================================
-       MAIN BOOK STAGE (52 A4 PAGES RENDERED HERE)
+       MAIN BOOK STAGE (61 A4 PAGES RENDERED HERE)
        ============================================================ -->
   <main id="bookStage" class="pages-stage"></main>
 
   <!-- ============================================================
-       COMPLETE BOOK ENGINE & 168 HANDCRAFTED CHALLENGES
+       COMPLETE BOOK ENGINE & 200 CHALLENGES
        ============================================================ -->
   <script>
     (function () {
@@ -1273,10 +1326,112 @@
       ];
 
       /* ==========================================================
+         EXTRA ILLUSTRATED WORD-RIDDLE CHALLENGES (169-180)
+         Each picture is a visual clue; the child assembles the word
+         with the same physical letter tiles used throughout the book.
+         ========================================================== */
+      const PICTURE_RIDDLES = [
+        { id:169, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'☀️', word:'شَمْس', prompt:'أنا أضيء السماء في النهار وأمنحكم الدفء… من أكون؟' },
+        { id:170, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'🌙', word:'قَمَر', prompt:'أظهر في السماء ليلاً وأرافق النجوم… من أكون؟' },
+        { id:171, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'🐟', word:'سَمَك', prompt:'أعيش في الماء وأسبح بزعانفي… من أكون؟' },
+        { id:172, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'🍎', word:'تُفَّاح', prompt:'أنا فاكهة مقرمشة، قد أكون حمراء أو خضراء… من أكون؟' },
+        { id:173, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'🍌', word:'مَوْز', prompt:'أنا فاكهة صفراء طويلة، تقشّرونني قبل أكلي… من أكون؟' },
+        { id:174, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'🦁', word:'أَسَد', prompt:'أنا ملك الغابة، ولي لِبْدة وصوت قوي… من أكون؟' },
+        { id:175, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'🐈', word:'قِطَّة', prompt:'أحب الحليب وأموء: مياو… من أكون؟' },
+        { id:176, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'📚', word:'كِتَاب', prompt:'أحمل القصص والمعارف، وتقلّبون صَفَحاتي… من أكون؟' },
+        { id:177, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'✏️', word:'قَلَم', prompt:'أكتب وأرسم، وأسكن غالباً في المقلمة… من أكون؟' },
+        { id:178, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'🌹', word:'وَرْدَة', prompt:'أنا زهرة جميلة، لي بتلات ورائحة طيبة… من أكون؟' },
+        { id:179, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'🏠', word:'بَيْت', prompt:'أعيش فيه مع عائلتي، وله باب ونوافذ… ما هو؟' },
+        { id:180, level:8, type:'picture-riddle', tag:'لغز الصورة', emoji:'🚪', word:'بَاب', prompt:'أفتحه وأغلقه للدخول إلى الغرفة والخروج منها… ما أنا؟' }
+      ];
+
+      /* ==========================================================
+         DREAM STORE ADVENTURE GAMES (181-200)
+         Five retained game mechanics, four missions each.
+         ========================================================== */
+      const ADVENTURE_GAMES = [
+        {id:181,game:'detective',title:'المحقق الصغير',tag:'اكتشف الحرف الناقص',icon:'🕵️',prompt:'أكمل اسم الشيء: 🐟 سَـمَـ…',options:['ك','ر','ل'],answer:'ك',hint:'فكّر في آخر حرف من كلمة سَمَك'},
+        {id:182,game:'detective',title:'المحقق الصغير',icon:'🕵️',prompt:'ما الحرف الناقص؟ 🏠 بَـيْـ…',options:['ت','د','ب'],answer:'ت',hint:'الكلمة هي بَيْت'},
+        {id:183,game:'detective',title:'المحقق الصغير',icon:'🕵️',prompt:'أكمل الكلمة: 🌙 قَـمَـ…',options:['ر','ن','م'],answer:'ر',hint:'القمر يظهر في الليل'},
+        {id:184,game:'detective',title:'المحقق الصغير',icon:'🕵️',prompt:'أكمل اسم الفاكهة: 🍌 مَـوْ…',options:['ز','د','س'],answer:'ز',hint:'فاكهة صفراء'},
+        {id:189,game:'letter-hunt',title:'صيّاد الحروف',icon:'🔎',prompt:'اعثر على الحرف (ب) بين الحروف:',options:['ت','ب','ث','ن'],answer:'ب',hint:'له نقطة واحدة أسفل الحرف'},
+        {id:190,game:'letter-hunt',title:'صيّاد الحروف',icon:'🔎',prompt:'أين يظهر حرف (ع) في كلمة (عِنَب)؟',options:['في البداية','في الوسط','في النهاية'],answer:'في البداية',hint:'انطق الكلمة ببطء'},
+        {id:191,game:'letter-hunt',title:'صيّاد الحروف',icon:'🔎',prompt:'اختر شكل حرف (م) في وسط الكلمة:',options:['مـ','ـمـ','ـم'],answer:'ـمـ',hint:'يتصل الحرف بما قبله وما بعده'},
+        {id:192,game:'letter-hunt',title:'صيّاد الحروف',icon:'🔎',prompt:'أي كلمة تحتوي على حرف (س)؟',options:['قَمَر','سَمَك','وَرْد'],answer:'سَمَك',hint:'ابحث عن السين'},
+        {id:193,game:'riddle',title:'من أنا؟',icon:'❓',prompt:'لي أربع أرجل وأحمل فوق ظهري بيتاً صغيراً… من أنا؟',options:['سُلَحْفَاة','أَرْنَب','قِطَّة'],answer:'سُلَحْفَاة',hint:'حيوان بطيء وله صدفة'},
+        {id:194,game:'riddle',title:'من أنا؟',icon:'❓',prompt:'أطير بلا جناحين في السماء، وأمطر أحياناً… من أنا؟',options:['سَحَابَة','سَمَكَة','سَيَّارَة'],answer:'سَحَابَة',hint:'تراها فوقك في السماء'},
+        {id:195,game:'riddle',title:'من أنا؟',icon:'❓',prompt:'لدي أسنان كثيرة ولا أعضّ، أرتب الشعر… من أنا؟',options:['مِشْط','مِلْعَقَة','مِفْتَاح'],answer:'مِشْط',hint:'نستخدمه لتسريح الشعر'},
+        {id:196,game:'riddle',title:'من أنا؟',icon:'❓',prompt:'أضيء الغرفة عند تشغيل المفتاح… من أنا؟',options:['مِصْبَاح','كِتَاب','كُرَة'],answer:'مِصْبَاح',hint:'يوجد في السقف أو على الطاولة'},
+        {id:197,game:'odd-one',title:'الكلمة الدخيلة',icon:'🧩',prompt:'ثلاث كلمات من الفواكه، وكلمة ليست منها. اختر الدخيلة:',options:['تُفَّاح','مَوْز','كُرْسِيّ','عِنَب'],answer:'كُرْسِيّ',hint:'أي كلمة ليست فاكهة؟'},
+        {id:198,game:'odd-one',title:'الكلمة الدخيلة',icon:'🧩',prompt:'اختر الكلمة التي لا تنتمي إلى مجموعة الحيوانات:',options:['أَسَد','قِطَّة','قَلَم','أَرْنَب'],answer:'قَلَم',hint:'ثلاثة حيوانات وشيء نكتب به'},
+        {id:199,game:'odd-one',title:'الكلمة الدخيلة',icon:'🧩',prompt:'أي كلمة ليست من أدوات المدرسة؟',options:['مِمْحَاة','مِسْطَرَة','مَوْز','دَفْتَر'],answer:'مَوْز',hint:'هل الموز أداة مدرسية؟'},
+        {id:200,game:'odd-one',title:'الكلمة الدخيلة',icon:'🧩',prompt:'اختر الكلمة المختلفة عن بقية الكلمات:',options:['شَمْس','قَمَر','نَجْم','مِلْعَقَة'],answer:'مِلْعَقَة',hint:'ثلاثة أشياء نراها في السماء'},
+        {id:201,game:'word-train',title:'قطار الكلمات',icon:'🚂',prompt:'رتّب مقاطع القطار لتكوين كلمة صحيحة:',options:['مَدْ + رَ + سَة','رَ + مَدْ + سَة','سَة + مَدْ + رَ'],answer:'مَدْ + رَ + سَة',hint:'مكان يذهب إليه الأطفال للتعلم'},
+        {id:202,game:'word-train',title:'قطار الكلمات',icon:'🚂',prompt:'أي ترتيب يصنع كلمة (مَكْتَب)؟',options:['مَكْ + تَب','تَب + مَكْ','مَ + بْتَك'],answer:'مَكْ + تَب',hint:'مكان نكتب عليه أو نعمل عنده'},
+        {id:203,game:'word-train',title:'قطار الكلمات',icon:'🚂',prompt:'رتّب الكلمتين لتكوين جملة مفيدة:',options:['يَلْعَبُ الطِّفْلُ','الطِّفْلُ يَلْعَبُ','يَلْعَبُ في'],answer:'الطِّفْلُ يَلْعَبُ',hint:'من الذي يقوم باللعب؟'},
+        {id:204,game:'word-train',title:'قطار الكلمات',icon:'🚂',prompt:'أي ترتيب يصنع كلمة (مِفْتَاح)؟',options:['مِفْ + تَاح','تَاح + مِفْ','مَ + فْتَاح'],answer:'مِفْ + تَاح',hint:'نستعمله لفتح الباب'},
+      ];
+
+      function renderAdventureIntroPage(pageNum) {
+        const games = [
+          ['🕵️','المحقق الصغير','اكتشف الحرف الناقص'],
+          ['🔎','صيّاد الحروف','ابحث عن الحرف وشكله'],
+          ['❓','من أنا؟','حل اللغز واكتشف الكلمة'],
+          ['🧩','الكلمة الدخيلة','اكتشف العنصر المختلف'],
+          ['🚂','قطار الكلمات','رتّب المقاطع والكلمات']
+        ];
+        return `
+          <section class="book-page" data-section="game-adventures" data-page-num="${pageNum}" aria-label="مغامرات الألعاب الجديدة">
+            <div class="page-inner justify-between">
+              <div class="brand-ribbon rounded-2xl px-5 py-4 text-center">
+                <div class="text-3xl mb-1">🎮 ⭐ 🚀</div>
+                <h2 class="font-black text-2xl">مغامرات Dream Store</h2>
+                <p class="text-sm font-bold text-white/90 mt-1">خمس ألعاب جديدة… ومهمة واحدة: تعلّم العربية بمرح!</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                ${games.map((g,i)=>`<div class="rounded-2xl border-2 p-3 text-center bg-white" style="border-color:${['#CDB4DB','#A2D2FF','#B7E4C7','#FFAFCC'][i%4]}"><div class="text-3xl">${g[0]}</div><div class="font-black text-sm text-[#39264E] mt-1">${g[1]}</div><div class="text-[11px] font-bold text-[#6C6380] mt-1">${g[2]}</div></div>`).join('')}
+              </div>
+              <div class="rounded-2xl border-2 border-dashed border-[#E7C85E] bg-[#FFFAE8] px-4 py-3 text-center">
+                <p class="font-black text-sm text-[#75520A]">طريقة اللعب</p>
+                <p class="text-xs font-semibold text-[#75520A] mt-1">اقرأ المهمة، اختر الإجابة، واجمع نجمة لكل تحدٍ. ويمكنك أيضاً استخدام قطع الحروف الحقيقية لمناقشة الكلمات وتركيبها مع طفلك.</p>
+              </div>
+              ${renderPageFooter(pageNum,'افتتاح مغامرات الألعاب — التحديات 181 إلى 200')}
+            </div>
+          </section>`;
+      }
+
+      function renderAdventureGamePage(items, pageNum, subPage) {
+        const palette=['#CDB4DB','#A2D2FF','#B7E4C7','#FFAFCC'];
+        return `
+          <section class="book-page" data-section="game-adventures" data-page-num="${pageNum}" aria-label="مغامرات الألعاب — صفحة ${subPage}">
+            <div class="page-inner justify-between">
+              <header class="flex items-center justify-between border-b-2 border-dashed border-[#CDB4DB] pb-2">
+                <div><div class="font-black text-lg text-[#7628B8]">🎮 مغامرات Dream Store</div><div class="text-[11px] font-bold text-[#6C6380]">اختر الإجابة الصحيحة واجمع النجوم</div></div>
+                <div class="rounded-xl bg-[#FFF8DF] border-2 border-[#F0C64D] px-3 py-2 text-center"><div class="font-black text-sm text-[#8B5C00]">4 مهمات</div><div class="text-[10px] font-bold text-[#7A6A49]">${items[0].id}–${items[items.length-1].id}</div></div>
+              </header>
+              <div class="challenges-grid">
+                ${items.map((ch,idx)=>`
+                  <article class="challenge-card" data-challenge-id="${ch.id}" data-type="adventure-choice">
+                    ${renderCardHeader({...ch,tag:ch.tag || ch.title},{id:9,title:ch.title,color:palette[idx],edge:'#9A65C6',border:palette[idx],icon:ch.icon},'<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF5CC] text-[#8B6500] border border-[#F0C64D]">مهمة بطل</span>')}
+                    <div class="adventure-prompt flex flex-col items-center gap-2 my-2"><div class="adventure-symbol">${ch.icon}</div><div class="text-[12px] leading-relaxed">${ch.prompt}</div></div>
+                    <div class="grid grid-cols-2 gap-2 mt-2">
+                      ${ch.options.map((opt,i)=>`<button type="button" class="adventure-choice option-btn" data-correct="${opt===ch.answer?'true':'false'}" data-val="${opt.replace(/"/g,'&quot;')}">${opt}</button>`).join('')}
+                    </div>
+                    <div class="flex items-center justify-between gap-2 mt-2"><span class="text-[10px] font-bold text-[#806B91]">${ch.title}</span><button type="button" class="no-print reset-card-btn text-lg font-bold px-3 py-0.5 rounded-lg bg-white border border-[#DCC8EC] text-[#6C4A83]" title="إعادة المحاولة">↺</button></div>
+                    <div class="solution-hint text-[10px] font-bold text-[#32845A] mt-1">الإجابة: ${ch.answer} — ${ch.hint}</div>
+                  </article>`).join('')}
+              </div>
+              <div class="rounded-2xl border border-[#E2D3EF] bg-[#F8F2FC] px-3 py-2 text-center text-[11px] font-bold text-[#6C4A83]">💜 تذكير: بعد اختيار الإجابة، اطلب من الطفل نطق الكلمة ثم تكوينها بقطع الحروف.</div>
+              ${renderPageFooter(pageNum,`مغامرات الألعاب — المجموعة ${subPage} من 5`)}
+            </div>
+          </section>`;
+      }
+
+      /* ==========================================================
          5. SMALL UI RENDER HELPERS
          ========================================================== */
-      const TOTAL_PAGES = 52;
-      const TOTAL_CHALLENGES = CHALLENGES.length;
+      const TOTAL_PAGES = 62;
+      const TOTAL_CHALLENGES = CHALLENGES.length + PICTURE_RIDDLES.length + ADVENTURE_GAMES.length;
       const solvedSet = new Set();
       let toastTimeout = null;
 
@@ -1334,7 +1489,7 @@
       function renderPageFooter(pageNum, subtitle) {
         return `
           <footer class="flex items-center justify-between text-[11px] font-bold text-[#7C829E] pt-1.5 border-t border-dashed border-[#E5E2EF] px-1">
-            <span>مغامرة الحروف • ${subtitle}</span>
+            <span class="flex items-center gap-2"><b class="text-[#7628B8]">DREAM STORE</b><span>• مغامرة الحروف • ${subtitle}</span></span>
             <span class="px-2.5 py-0.5 rounded-full bg-[#F5F3FA] text-[#2B2D42] font-bold">صفحة ${pageNum} من ${TOTAL_PAGES}</span>
           </footer>
         `;
@@ -1349,14 +1504,18 @@
             <div class="page-inner py-1.5 px-3 justify-between">
               <!-- Top Clouds & Badge -->
               <div class="flex flex-col items-center gap-2.5 pt-1">
+                <div class="dream-brand">
+                  <span class="dream-brand-mark">📚</span>
+                  <span class="dream-brand-name">DREAM STORE<small>LEARN • PLAY • CREATE</small></span>
+                </div>
                 <div class="w-full flex items-center justify-between px-2">
                   <svg width="56" height="30" viewBox="0 0 68 38" fill="none"><path d="M16 32H52C58.5 32 63 27.8 63 22.5C63 17.6 59.1 13.7 54 13.2C52.1 7.3 46.5 3 39.8 3C32.4 3 26.3 8.4 25.2 15.3C24 14.9 22.7 14.6 21.3 14.6C15.1 14.6 10 19.3 10 25C10 28.9 12.7 32 16 32Z" fill="#A2D2FF" opacity="0.6"/></svg>
                   <div class="flex flex-wrap items-center justify-center gap-2">
                     <span class="px-3.5 py-1 rounded-full bg-[#FFE599] border-2 border-[#E5C158] text-xs font-extrabold text-[#2B2D42]">
-                      ⭐ 168 تحدياً ممتعاً
+                      ⭐ 200 تحدياً ممتعاً
                     </span>
                     <span class="px-3.5 py-1 rounded-full bg-[#B7E4C7] border-2 border-[#84C79E] text-xs font-extrabold text-[#2B2D42]">
-                      🎯 7 مستويات متدرجة
+                      🎯 7 مستويات + ألغاز الصور والألعاب
                     </span>
                   </div>
                   <svg width="56" height="30" viewBox="0 0 68 38" fill="none"><path d="M16 32H52C58.5 32 63 27.8 63 22.5C63 17.6 59.1 13.7 54 13.2C52.1 7.3 46.5 3 39.8 3C32.4 3 26.3 8.4 25.2 15.3C24 14.9 22.7 14.6 21.3 14.6C15.1 14.6 10 19.3 10 25C10 28.9 12.7 32 16 32Z" fill="#FFAFCC" opacity="0.6"/></svg>
@@ -1478,7 +1637,7 @@
                   </span>
                 </div>
                 <span class="px-3 py-1 rounded-xl bg-[#FFE599] border border-[#E5C158] font-bold text-xs">
-                  168 تحدياً في 7 مراحل
+                  200 تحدياً: 7 مستويات + ألغاز الصور ومغامرات الألعاب
                 </span>
               </div>
 
@@ -1640,7 +1799,7 @@
 
       function renderCertificatePage() {
         return `
-          <section class="book-page certificate-page" data-section="certificate" data-page-num="${TOTAL_PAGES}" aria-label="شهادة التخرج الذهبية">
+          <section class="book-page certificate-page" data-section="certificate" data-page-num="61" aria-label="شهادة التخرج الذهبية">
             <div class="page-inner justify-between py-4 px-5 text-center">
               <!-- Top Decorative Stars & Ribbon -->
               <div class="flex flex-col items-center gap-2.5">
@@ -1648,7 +1807,7 @@
                   <span>✨</span><span>🌟</span><span>🏆</span><span>🌟</span><span>✨</span>
                 </div>
                 <span class="px-6 py-1.5 rounded-full bg-[#FFE599] border-2 border-[#E5C158] font-bold text-sm text-[#2B2D42]">
-                  تقديراً لإتمام 168 تحدياً عبر 7 مستويات بنجاح
+                  تقديراً لإتمام 200 تحدياً عبر 7 مستويات ومغامرتين إضافيتين
                 </span>
                 <h2 class="font-display font-bold text-4xl sm:text-5xl text-[#2B2D42] mt-1" style="text-shadow: 0 3px 0 #FFE599;">
                   شَهَادَةُ بَطَلِ اللُّغَةِ الْعَرَبِيَّةِ
@@ -1703,7 +1862,49 @@
                 </div>
               </div>
 
-              ${renderPageFooter(TOTAL_PAGES, 'شهادة التخرج الذهبية — إتمام 168 تحدياً')}
+              ${renderPageFooter(61, 'شهادة التخرج الذهبية — إتمام 200 تحدياً')}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderThankYouPage() {
+        return `
+          <section class="book-page thankyou-page" data-section="thank-you" data-page-num="62" aria-label="رسالة شكر من Dream Store">
+            <div class="page-inner justify-between py-6 px-6 text-center">
+              <div class="flex flex-col items-center gap-3">
+                <div class="flex items-center justify-center gap-3 text-3xl"><span>💜</span><span>✨</span><span>🌟</span><span>✨</span><span>💜</span></div>
+                <span class="px-6 py-2 rounded-full bg-[#FFF4D1] border-2 border-[#E5C158] font-bold text-sm text-[#5C617E]">من عائلة Dream Store إلى عائلتكم الجميلة</span>
+                <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-[#5D238A] mt-2">شكراً لثقتكم بنا!</h2>
+                <div class="w-28 h-1.5 rounded-full bg-[#FFE599]"></div>
+                <p class="text-lg sm:text-xl font-bold leading-loose text-[#2B2D42] max-w-xl">
+                  نؤمن أن التعلّم رحلة ممتعة، وأن كل طفل يستحق فرصة ليكتشف قدراته ويُبدع بطريقته.
+                </p>
+              </div>
+
+              <div class="mx-auto w-full max-w-xl rounded-[28px] border-2 border-dashed border-[#CDB4DB] bg-white/90 px-6 py-6 shadow-sm">
+                <div class="text-4xl mb-3">🎁 📚 🧩</div>
+                <p class="text-base sm:text-lg leading-loose font-semibold text-[#5C617E]">
+                  في <strong class="text-[#5D238A]">Dream Store</strong> نبذل جهدنا لنختار لكم منتجات مميزة، ونقدّمها بأفضل الطرق، مع أفكار وأساليب تعليمية حديثة تجعل التعلّم أقرب إلى اللعب، وأكثر متعة وفائدة للأطفال.
+                </p>
+                <p class="mt-4 text-base sm:text-lg leading-loose font-bold text-[#2B2D42]">
+                  سعداء بأن نكون جزءاً من رحلة أبنائكم، ونعتز بكل خطوة يخطونها نحو المعرفة والإبداع. شكراً لأنكم اخترتمونا وشاركتمونا هذه الرحلة!
+                </p>
+              </div>
+
+              <div class="mx-auto w-full max-w-2xl rounded-[28px] border-[3px] border-[#E5C158] bg-gradient-to-br from-[#FFF4D1] via-white to-[#F3E8FF] px-5 py-6 shadow-md">
+                <div class="text-3xl mb-2">🚀</div>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-relaxed text-[#5D238A]">
+                  قريباً سنقوم بتحديث التحديات وإضافة تحديات ومستويات مختلفة!
+                </h3>
+                <p class="mt-3 text-xl sm:text-2xl font-extrabold text-[#D39A16]">ترقّبونا… فالمغامرة مستمرة! ⭐</p>
+              </div>
+
+              <div class="flex flex-col items-center gap-1">
+                <div class="text-2xl font-extrabold tracking-wide text-[#5D238A]">Dream Store</div>
+                <p class="text-xs font-bold text-[#7A7890]">نتعلّم اليوم… لنُبدع غداً 💜</p>
+                ${renderPageFooter(62, 'شكراً لثقتكم — Dream Store')}
+              </div>
             </div>
           </section>
         `;
@@ -2371,8 +2572,67 @@
         `;
       }
 
+      function renderPictureRiddlePage(riddles, pageNum, subPage) {
+        const lv = {
+          id: 8, title: 'ألغاز الصور وتركيب الكلمات', color: '#CDB4DB', edge: '#8E5AC0',
+          softBg: '#F8F2FC', border: '#DFCBEB'
+        };
+        return `
+          <section class="book-page" data-section="picture-riddles" data-page-num="${pageNum}" aria-label="ألغاز الصور">
+            <div class="page-inner justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <div class="brand-ribbon rounded-2xl px-4 py-2">
+                  <div class="font-black text-lg">🖼️ مغامرة ألغاز الصور</div>
+                  <div class="text-xs font-semibold text-white/90">شاهد الصورة، فكّر في اللغز، ثم ركّب الكلمة!</div>
+                </div>
+                <div class="rounded-xl bg-[#FFF8DF] border-2 border-[#F0C64D] px-3 py-2 text-center">
+                  <div class="font-black text-[#8B5C00] text-sm">12 لغزاً مصوّراً</div>
+                  <div class="text-[10px] font-bold text-[#7A6A49]">التحديات 169–180</div>
+                </div>
+              </div>
+              <div class="challenges-grid">
+                ${riddles.map((ch) => {
+                  const tiles = splitWordToTiles(ch.word);
+                  const scrambled = scrambleItems(tiles, ch.id * 13 + 7);
+                  return `
+                    <article class="challenge-card picture-riddle-card" data-challenge-id="${ch.id}" data-type="assemble-slots">
+                      ${renderCardHeader(ch, lv, '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF5CC] text-[#8B6500] border border-[#F0C64D]">فكّر وركّب</span>')}
+                      <div class="flex items-center gap-3 py-1">
+                        <div class="picture-clue">${ch.emoji}</div>
+                        <p class="text-[12px] font-bold leading-relaxed text-[#302044] flex-1">${ch.prompt}</p>
+                      </div>
+                      <div class="tile-group flex items-center justify-center gap-1.5 py-2 px-2 rounded-2xl bg-white border border-[#E8DDF2]">
+                        ${tiles.map((t, idx) => `
+                          <div class="flex flex-col items-center">
+                            ${renderSlotHTML(t.text, '؟', tiles.length > 4 ? 'slot-xs' : 'slot-sm', tiles.length > 4 ? 'tile-xs' : 'tile-sm', idx)}
+                            ${renderPosGuide(t.joinR, t.joinL)}
+                          </div>
+                        `).join('')}
+                      </div>
+                      <div class="flex items-center justify-between gap-1.5 bg-[#F8F2FC] rounded-xl px-2.5 py-2 border border-[#E2D3EF]">
+                        <span class="text-[10px] font-bold text-[#6C4A83] shrink-0">قطع الحروف:</span>
+                        <div class="tile-group flex items-center gap-1.5 flex-wrap justify-center">
+                          ${scrambled.map((t, idx) => `
+                            <button type="button" class="letter-tile ${tiles.length > 4 ? 'tile-xs' : 'tile-sm'} option-btn assemble-choice" data-tile-val="${t.text}" data-btn-idx="${idx}">${t.text}</button>
+                          `).join('')}
+                        </div>
+                        <button type="button" class="no-print reset-card-btn text-lg font-bold px-2 py-0.5 rounded-lg bg-white border border-[#DCC8EC] text-[#6C4A83]" title="إعادة المحاولة">↺</button>
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+              <div class="rounded-2xl border-2 border-dashed border-[#E7C85E] bg-[#FFFAE8] px-4 py-2 text-center">
+                <span class="font-bold text-sm text-[#75520A]">🌟 تلميح للأهل: شجّعوا الطفل على نطق الكلمة ثم اختيار قطع الحروف بالترتيب الصحيح.</span>
+              </div>
+              ${renderPageFooter(pageNum, `ألغاز الصور — المجموعة ${subPage} من 3`)}
+            </div>
+          </section>
+        `;
+      }
+
       /* ==========================================================
-         9. ASSEMBLE ALL 45 A4 PAGES INTO THE DOM
+         9. ASSEMBLE ALL A4 PAGES INTO THE DOM
          ========================================================== */
       function buildBook() {
         const stage = document.getElementById('bookStage');
@@ -2398,8 +2658,25 @@
           }
         });
 
-        // Final Page 45: Certificate
+        // Three illustrated word-riddle pages (12 additional challenges)
+        for (let i = 0; i < PICTURE_RIDDLES.length; i += 4) {
+          const slice = PICTURE_RIDDLES.slice(i, i + 4);
+          const subPage = Math.floor(i / 4) + 1;
+          htmlParts.push(renderPictureRiddlePage(slice, currentPage, subPage));
+          currentPage++;
+        }
+
+        // One adventure overview page + five game pages (20 missions)
+        htmlParts.push(renderAdventureIntroPage(currentPage));
+        currentPage++;
+        for (let i = 0; i < ADVENTURE_GAMES.length; i += 4) {
+          htmlParts.push(renderAdventureGamePage(ADVENTURE_GAMES.slice(i, i + 4), currentPage, Math.floor(i / 4) + 1));
+          currentPage++;
+        }
+
+        // Certificate followed by the final Dream Store thank-you page
         htmlParts.push(renderCertificatePage());
+        htmlParts.push(renderThankYouPage());
 
         stage.innerHTML = htmlParts.join('');
         assignPastelColors(stage, false);
@@ -2447,6 +2724,11 @@
 
       function resetCard(card) {
         card.classList.remove('card-solved', 'card-wrong-shake');
+        const resetId = Number(card.getAttribute('data-challenge-id'));
+        solvedSet.delete(resetId);
+        const resetStar = card.querySelector('.card-star-btn');
+        if (resetStar) resetStar.classList.remove('star-lit', 'star-animate');
+        updateProgressUI();
         card.querySelectorAll('.tile-slot').forEach((slot) => {
           slot.classList.remove('has-user-fill');
           slot.removeAttribute('data-from-btn');
@@ -2685,6 +2967,28 @@
               void verbTenseBtn.offsetWidth;
               verbTenseBtn.classList.add('opt-wrong');
               showToast('تذكّر: الماضي حدث وانتهى، المضارع يحدث الآن، والأمر طلب!', '💡');
+            }
+            return;
+          }
+
+          // Adventure game answer choices (181-200)
+          const adventureBtn = e.target.closest('.adventure-choice');
+          if (adventureBtn) {
+            if (document.body.classList.contains('solution-mode')) {
+              showToast('هذا وضع الحل؛ انتقل إلى وضع التمرين لتجربة اللعبة!', '🧩');
+              return;
+            }
+            const card = adventureBtn.closest('.challenge-card');
+            if (!card || card.classList.contains('card-solved')) return;
+            const isCorrect = adventureBtn.getAttribute('data-correct') === 'true';
+            if (isCorrect) {
+              card.querySelectorAll('.adventure-choice').forEach((b) => b.classList.remove('opt-wrong'));
+              adventureBtn.classList.add('opt-correct');
+              markChallengeSolved(card);
+              showToast('أحسنت يا بطل! ربحت نجمة في هذه المهمة ⭐', '🏆');
+            } else {
+              adventureBtn.classList.add('opt-wrong');
+              showToast('ليست هذه الإجابة… جرّب مرة أخرى! 💡', '🔎');
             }
             return;
           }
